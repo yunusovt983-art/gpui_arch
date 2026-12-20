@@ -41,9 +41,9 @@
     const y1 = n.y * cx - z1 * sx;
     const z2 = n.y * sx + z1 * cx;
     const wide = W > 900;
-    const cxpx = wide ? W * 0.64 : W * 0.50;
-    const cypx = wide ? H * 0.48 : H * 0.42;
-    const s = Math.min(W, H) * (wide ? 0.315 : 0.37) / (1 + z2 * 0.26);
+    const cxpx = W * 0.50;
+    const cypx = H * 0.50;
+    const s = Math.min(W, H) * (wide ? 0.44 : 0.39) / (1 + z2 * 0.26);
     return {x: cxpx + x1 * s, y: cypx + y1 * s, z: z2, s};
   }
 
