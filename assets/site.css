@@ -22,6 +22,7 @@
 }
 
 * { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -120,7 +121,7 @@ button, input { font: inherit; }
 .hero-copy { align-self: start; }
 .eyebrow { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 22px; color: var(--muted); font: 10px/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; }
 .eyebrow::before { content: ""; width: 8px; height: 8px; border: 1px solid var(--cyan); transform: rotate(45deg); box-shadow: 0 0 12px var(--cyan-soft); flex: none; }
-.hero-title { margin: 0 0 28px; font-size: clamp(74px, 10.4vw, 168px); line-height: .82; letter-spacing: -.058em; font-weight: 270; }
+.hero-title { margin: 0 0 28px; font-size: clamp(74px, 10.4vw, 148px); line-height: .82; letter-spacing: -.058em; font-weight: 270; }
 .hero-title .thin { color: var(--cyan); font-weight: 180; }
 .hero-title .slash { color: var(--orange); font-weight: 180; padding: 0 .08em; }
 .hero-lede { max-width: 740px; margin: 0 0 28px; color: #bfd7e1; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.55; }

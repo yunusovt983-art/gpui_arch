@@ -6,6 +6,7 @@ No external Python dependencies: frontmatter is parsed just for title/aliases.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -69,6 +70,14 @@ PAGE_META = {
 
 LOOKUP = {}
 UNRESOLVED = []
+
+
+def stamp(rel):
+    return hashlib.sha256((HERE / rel).read_bytes()).hexdigest()[:10]
+
+
+def vurl(rel):
+    return f"{rel}?v={stamp(rel)}"
 
 
 def parse_frontmatter(text):
@@ -301,8 +310,8 @@ def page_head(title, desc, path="", extra=""):
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}og.jpg">
 <link rel="canonical" href="{canonical}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="{vurl('favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="{vurl('assets/site.css')}">
 {extra}
 </head>'''
 
@@ -316,13 +325,13 @@ def build():
         body = (HERE / "src" / meta["template"]).read_text(encoding="utf-8").strip()
         extra = ""
         if filename == "index.html":
-            extra = '<script src="assets/graph-data.js" defer></script><script src="assets/graph.js" defer></script>'
+            extra = f'<script src="{vurl("assets/graph-data.js")}" defer></script><script src="{vurl("assets/graph.js")}" defer></script>'
         elif filename == "atlas.html":
-            extra = '<script src="assets/notes-data.js" defer></script><script src="assets/atlas.js" defer></script>'
+            extra = f'<script src="{vurl("assets/notes-data.js")}" defer></script><script src="{vurl("assets/atlas.js")}" defer></script>'
         elif filename == "use-cases.html":
-            extra = '<script src="assets/usecases.js" defer></script>'
+            extra = f'<script src="{vurl("assets/usecases.js")}" defer></script>'
         elif filename == "note.html":
-            extra = '<script src="assets/notes-data.js" defer></script><script src="assets/note.js" defer></script>'
+            extra = f'<script src="{vurl("assets/notes-data.js")}" defer></script><script src="{vurl("assets/note.js")}" defer></script>'
         path = "" if filename == "index.html" else filename
         doc = page_head(meta["title"], meta["desc"], path) + f'''
 <body class="page page--{meta["nav"]}">
@@ -332,7 +341,7 @@ def build():
 {body}
 </main>
 {footer()}
-<script src="assets/app.js" defer></script>
+<script src="{vurl('assets/app.js')}" defer></script>
 {extra}
 </body>
 </html>
