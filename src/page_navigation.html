@@ -1,0 +1,154 @@
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">GPUI ARCH</a><i>›</i><span>Навигация</span></p>
+    <h1>ТРИ<br><span>ЛИНЗЫ</span></h1>
+    <p class="lede">Лексика отвечает, где встретилось слово. AST — какая форма у кода. LSP — куда ведёт имя, кто реализует trait и кто кого вызывает. Разные вопросы — разные доказательные слои.</p>
+  </div>
+</header>
+
+<div class="doc">
+  <div class="wrap">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Содержание страницы">
+        <h2>На этой странице</h2>
+        <a href="#lex">01 · Symbol Index</a>
+        <a href="#ast">02 · AST</a>
+        <a href="#lsp">03 · LSP</a>
+        <a href="#feature">04 · Feature isolation</a>
+        <a href="#limits">05 · Границы</a>
+        <a href="#repeat">06 · Повторить</a>
+      </nav>
+
+      <div class="doc-main">
+        <section id="lex">
+          <h2><small>01 — LEXICAL</small>Symbol Index: где слово</h2>
+          <p>Первый слой — регулярный проход по 1 030 файлам: имена объявлений, строки, размеры файлов, тестовые атрибуты и простые числа. Он не разбирает синтаксис и не разрешает имена; его роль — <strong>быстрый указатель</strong>, куда идти дальше.</p>
+          <div class="stats">
+            <div class="stat"><b>1 030</b><span>Rust-файлов</span><em>538 454 строки</em></div>
+            <div class="stat"><b>41</b><span>Cargo-пакет</span><em>9 продуктовых</em></div>
+            <div class="stat"><b>5 236</b><span>test-атрибутов</span><em>лексическая оценка</em></div>
+            <div class="stat"><b>7 361</b><span>строк «pub fn»</span><em>regex, не AST</em></div>
+          </div>
+          <div class="callout callout--cyan"><strong>Не путай с AST.</strong> Число «struct» по строкам > числа AST, потому что regex видит комментарии, объявления в макросах и форматирование. Для формы — <a href="#ast">AST</a>, для семантики — <a href="#lsp">LSP</a>.</div>
+        </section>
+
+        <section id="ast">
+          <h2><small>02 — SYNTAX</small>AST: всё дерево целиком</h2>
+          <p><code>syn 2.0.119</code> разобрал все 1 030 <code>.rs</code> с <strong>0 ошибок разбора</strong>. Это синтаксический слой: никаких типов и раскрытия процедурных макросов; зато он видит все cfg-ветки и каждый узел.</p>
+          <div class="grid grid--4">
+            <div class="card"><span class="tag">TYPES</span><span class="big">2 798</span><p>struct · 504 enum · 117 trait</p></div>
+            <div class="card"><span class="tag">IMPL</span><span class="big">4 697</span><p>3 085 trait-impl · 1 612 inherent</p></div>
+            <div class="card"><span class="tag">FUNCTIONS</span><span class="big">22 343</span><p>с телом; 5 266 test-функций</p></div>
+            <div class="card"><span class="tag">NODES</span><span class="big">780 851</span><p>expression nodes · 228 101 call site</p></div>
+          </div>
+          <h3>Горячие функции по числу выражений</h3>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Функция</th><th>expr nodes</th><th>контекст</th></tr></thead>
+              <tbody>
+                <tr><td><code>entity_api::install</code></td><td>2 254</td><td>JS host API</td></tr>
+                <tr><td><code>ChartCard::render</code></td><td>2 203</td><td>story</td></tr>
+                <tr><td><code>ShellRuntime::install_globals</code></td><td>1 717</td><td>Shell</td></tr>
+                <tr><td><code>TextElement::prepaint</code></td><td>1 636</td><td>ввод</td></tr>
+                <tr><td><code>SyntaxHighlighter::try_patch_injection_layers</code></td><td>1 548</td><td>highlighter</td></tr>
+                <tr><td><code>materialize_component</code></td><td>1 281</td><td>Shell</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Граф вызовов: почему это только эвристика</h3>
+          <p>Из 228 101 call site получилось 143 175 пар <code>(функция, имя callee)</code>. Наивное сопоставление по последнему сегменту даёт:</p>
+          <div class="grid grid--3">
+            <div class="card"><span class="tag">26 832</span><p>пары с единственным определением имени — «unique-name» кандидаты.</p></div>
+            <div class="card"><span class="tag">71 179</span><p>имя встречается у нескольких функций — неоднозначно.</p></div>
+            <div class="card"><span class="tag">45 164</span><p>имени нет среди тел функций снимка: std, external, macros.</p></div>
+          </div>
+          <p>Итог: 26 722 ребра-кандидата и 103 self-edge. <strong>Это не граф зависимостей.</strong> <code>new</code> есть у 6 373 функций, <code>clone</code> — у 3 679, <code>update</code> — у 3 524; совпадение имени — не вызов. Для семантики — <a href="#lsp">LSP</a>.</p>
+          <h3>Куда смотрит AST-масса</h3>
+          <div class="bars">
+            <div class="bar-row"><span>gpui-base</span><i><b style="width:100%"></b></i><em>288 308</em></div>
+            <div class="bar-row"><span>gpui-component</span><i><b style="width:71.9%"></b></i><em>207 191</em></div>
+            <div class="bar-row"><span>gpui-shell</span><i><b style="width:48.7%"></b></i><em>140 441</em></div>
+            <div class="bar-row"><span>story</span><i><b style="width:20.6%"></b></i><em>59 283</em></div>
+            <div class="bar-row"><span>gpui-kit</span><i><b style="width:20.0%"></b></i><em>57 795</em></div>
+          </div>
+          <p class="sub">Доли относительно gpui-base. 81,4% всех expression nodes — в base, component и shell; story тоже участвует, поэтому «масса кода» ≠ «runtime».</p>
+        </section>
+
+        <section id="lsp">
+          <h2><small>03 — SEMANTIC</small>LSP: куда ведёт имя</h2>
+          <p>Семантический слой построен <code>rust-analyzer 1.100.1</code> на одноразовой копии снимка. <strong>31 запрос, 0 ошибок</strong>, 14,7 с до <code>loaded_quiescent</code>, 11 открытых документов. Это <em>не</em> <code>cargo check</code>: build scripts и proc-macros были отключены, diagnostics — тоже.</p>
+          <div class="grid grid--2">
+            <div class="card"><span class="tag">DEFINITIONS</span><p><code>gpui_component::init</code> → <code>component/src/lib.rs:133</code>; <code>base::Root::new</code> → <code>base/src/root.rs:197</code>; <code>Render</code> → <code>cargo:gpui-0.3.0/src/element.rs:173</code>.</p></div>
+            <div class="card"><span class="tag">SYMBOLS</span><p><code>InputBaseState</code> — 2 кандидата, <code>ShellRuntime</code> — 3, <code>RenderSnapshot</code> — 2, <code>RootPlugin</code> — 2, <code>ComponentMaterializer</code> — 2. <code>Root</code> — 128: поиск подстрочный.</p></div>
+          </div>
+          <h3>Сколько раз встречается символ</h3>
+          <div class="bars">
+            <div class="bar-row"><span>InputBaseState</span><i><b style="width:93.6%"></b></i><em>588</em></div>
+            <div class="bar-row"><span>ShellRuntime</span><i><b style="width:100%"></b></i><em>628</em></div>
+            <div class="bar-row"><span>ComponentMaterializer</span><i><b style="width:33.1%"></b></i><em>208</em></div>
+            <div class="bar-row"><span>RenderSnapshot</span><i><b style="width:20.5%"></b></i><em>129</em></div>
+            <div class="bar-row"><span>InputModeKind</span><i><b style="width:11.6%"></b></i><em>73</em></div>
+            <div class="bar-row"><span>RootPlugin</span><i><b style="width:1%"></b></i><em>6</em></div>
+          </div>
+          <p class="sub">references с <code>includeDeclaration: true</code>, включая test-файлы, которые видит rust-analyzer. Это не число вызовов: например, <code>InputBaseState</code> 588 раз встречается как тип.</p>
+          <h3>Реализации и call hierarchy</h3>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Запрос</th><th>Результат</th><th>Смысл</th></tr></thead>
+              <tbody>
+                <tr><td><code>implementation(RootPlugin)</code></td><td><strong>2</strong></td><td><code>WindowStateHost</code> и тестовый <code>Layer</code></td></tr>
+                <tr><td><code>implementation(ComponentMaterializer)</code></td><td><strong>112</strong></td><td>AST даёт 106: разница — <code>macro_rules!</code>-impls</td></tr>
+                <tr><td><code>implementation(TableDelegate)</code></td><td><strong>30</strong></td><td>делегирование таблиц, включая тесты</td></tr>
+                <tr><td><code>implementation(InputModeKind)</code></td><td><strong>3</strong></td><td>Input / Textarea / Editor mode</td></tr>
+                <tr><td><code>callHierarchy(gpui_kit::init)</code></td><td>168 → 1</td><td>много тестовых и примерных входов; выход — <code>gpui_component::init</code></td></tr>
+                <tr><td><code>callHierarchy(materialize_component)</code></td><td>1 → 154</td><td>один вход из <code>materialize_node</code>; 80 shell, 48 base, 26 external</td></tr>
+                <tr><td><code>callHierarchy(replace_text_in_range)</code></td><td>102 → 83</td><td>центральная точка правок <code>InputBaseState</code></td></tr>
+                <tr><td><code>callHierarchy(ShellRuntime::apply)</code></td><td>1 → 75</td><td>входит из <code>install_globals</code>; остальное — callback</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><strong>Не принимай за частоту вызовов.</strong> <code>callHierarchy</code> статичен: function pointers, trait-object dispatch и macro-generated indirect calls могут не попасть. Один входящий у <code>ShellRuntime::apply</code> — пример такого ограничения.</div>
+        </section>
+
+        <section id="feature">
+          <h2><small>04 — ЛОВУШКА</small>Feature isolation: чей это <code>Render</code>?</h2>
+          <p>В полном workspace Cargo объединяет фичи: <code>gpui-shell</code> в default-фичах имеет <code>webview</code>, которая тянет <code>gpui-fast</code>, а <code>examples/webview</code> включает его явно. В результате rust-analyzer видит <strong>оба backend</strong> и может разрешить <code>impl Render for Root</code> в <code>gpui-fast-0.1.23</code>, а не в официальный GPUI 0.3.0.</p>
+<pre><code># изменения только в одноразовой копии:
+- Cargo.toml: member "examples/webview"            # убрать
+- crates/shell/Cargo.toml: default = ["gpui-pre", "quickjs", "components"]  # убрать webview
+
+# после этого cargo metadata показывает у GPUI-пакетов только gpui-pre
+# definition(Render) -&gt; cargo:gpui-0.3.0/src/element.rs:173</code></pre>
+          <p>Смешанный прогон сохранён как контрпример: в нём <code>Render</code> → <code>gpui-fast</code>. Исходники при этом не менялись: патчатся только манифесты <strong>копии</strong>. Это не косметика, а условие корректности любого LSP-ответа.</p>
+          <div class="callout callout--cyan"><strong>Правило.</strong> Любой <code>definition</code> и <code>references</code> имеет смысл только вместе с конфигурацией фич, в которой он получен. В нашем каноническом LSP-прогоне активен только <code>gpui-pre</code>; <code>webview</code>/<code>gpui-fast</code> — отдельный, не смешанный разрез.</div>
+        </section>
+
+        <section id="limits">
+          <h2><small>05 — ЧЕСТНЫЕ ГРАНИЦЫ</small>Что эти линзы не доказывают</h2>
+          <ul class="checklist">
+            <li><strong>Runtime.</strong> Ни AST, ни LSP не говорят, как быстро работает приложение; нужны тесты, сборка и профилировщик.</li>
+            <li><strong>Полнота.</strong> LSP-прогон был без <code>buildScripts</code>, <code>procMacro</code>, diagnostics и без <code>webview</code>-фичи. Он описывает официальный backend, не Fast.</li>
+            <li><strong>Тесты.</strong> <code>references</code> включают тестовые пути; <code>5 266</code> test-функций — число атрибутов, а не пройденных тестов.</li>
+            <li><strong>Макросы.</strong> <code>macro_rules!</code> rust-analyzer раскрывает (поэтому 112 против 106), но процедурные derive-макросы в этом прогоне не раскрывались.</li>
+            <li><strong>Semantics ≠ runtime.</strong> <code>implementation</code> включает cfg(test)-реализации; <code>workspace/symbol</code> возвращает реэкспорты и подстроки.</li>
+            <li><strong>Доказательства.</strong> 181 цитата и 44 диаграммы проверены валидатором (frontmatter, ссылки, Mermaid, Feynman); это не проверка исполнения кода.</li>
+          </ul>
+          <p>После этих оговорок вывод остаётся сильным: архитектуру можно навигировать <strong>без чтения 538 тысяч строк</strong> — от символа к определению, к реализациям, к call hierarchy и обратно к конкретному <code>[source:]</code>.</p>
+        </section>
+
+        <section id="repeat">
+          <h2><small>06 — ПОВТОРИТЬ</small>Как это воспроизвести</h2>
+<pre><code>V=GPUI/gpui-kit-1.0.0
+W="$V/.workflow/gpui-kit-1.0.0-architecture"
+S='/Volumes/Kingston/Wiki_Arch/reference_GPUI /gpui-kit-1.0.0'
+DEST=/Volumes/Kingston/Wiki_Arch/.tmp/gpui-kit-lsp-ws/gpui-kit
+
+python3 "$W/prepare_lsp_workspace.py" --source "$S" --dest "$DEST"
+python3 "$W/lsp_nav.py" --workspace "$DEST" --out "$W" --timeout 1800</code></pre>
+          <p><code>prepare_lsp_workspace.py</code> копирует снимок, изолирует официальный GPUI в копии и запускает <code>cargo metadata --locked</code>. <code>--keep-default-features</code> воспроизводит смешанный прогон. <code>lsp_nav.py</code> — клиент JSON-RPC, его запросы и тайминги лежат в <code>lsp-navigation.json</code>.</p>
+          <p>Подробные записи: <a href="atlas.html">Атлас → LSP Index</a> · <a href="atlas.html">LSP Navigation Map</a> · <a href="atlas.html">AST Index</a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

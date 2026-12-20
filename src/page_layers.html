@@ -1,0 +1,119 @@
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">GPUI ARCH</a><i>›</i><span>Слои</span></p>
+    <h1>СЛОИ<br><span>GPUI KIT</span></h1>
+    <p class="lede">От <code>App</code> и <code>Entity</code> до <code>RenderSnapshot</code>, <code>RootPlugin</code> и QuickJS. Кто владеет поведением, кто рисует, а кто только описывает — карта ответственности без смешения уровней.</p>
+  </div>
+</header>
+
+<div class="doc">
+  <div class="wrap">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Содержание страницы">
+        <h2>На этой странице</h2>
+        <a href="#engine">01 · GPUI engine</a>
+        <a href="#kit">02 · GPUI Kit</a>
+        <a href="#state">03 · State ownership</a>
+        <a href="#frame">04 · Путь кадра</a>
+        <a href="#crates">05 · Продуктовые пакеты</a>
+        <a href="#evidence">06 · Границы</a>
+      </nav>
+
+      <div class="doc-main">
+        <section id="engine">
+          <h2><small>01 — UPSTREAM</small>Что уже даёт GPUI 0.3.0</h2>
+          <p>GPUI — <strong>GPU-ускоряемый UI-фреймворк для Rust</strong>, который рисует Zed и Delta. Он управляет окнами и платформой, раскладывает и рисует элементы, раздаёт фокус и действия. 9 декабря 2026 он переехал в собственный репозиторий <code>zed-industries/gpui</code> под Apache-2.0 и получил релиз 0.3.0; версия ещё <strong>pre-1.0</strong>.</p>
+          <div class="grid grid--2">
+            <article class="card"><span class="tag">STATE</span><h3>App → Entity → Context</h3><p><code>App</code> владеет состоянием. <code>Entity&lt;T&gt;</code> — handle на него, <code>Context&lt;T&gt;</code> — доступ в update и render. <code>WeakEntity</code> разрывает циклы; <code>cx.notify()</code> просит новый кадр.</p></article>
+            <article class="card"><span class="tag">VIEW</span><h3>Render</h3><p>Долгоживущая view — entity с <code>impl Render</code>. Её <code>render(&amp;mut self, window, cx)</code> возвращает <code>impl IntoElement</code>. Это дерево строится из состояния; Virtual DOM нет.</p></article>
+            <article class="card"><span class="tag">COMPONENT</span><h3>RenderOnce + IntoElement</h3><p>Одноразовый элемент-значение. <code>#[derive(IntoElement)]</code> позволяет передать его в <code>.child(...)</code>. Состояние, переживающее кадр, живёт в entity, а не в таком компоненте.</p></article>
+            <article class="card"><span class="tag">LOW LEVEL</span><h3>Element</h3><p>Ручной контракт <code>request_layout → prepaint → paint</code>. Нужен там, где обычных builder-цепочек недостаточно: текст, виртуальный список, кастомная сцена.</p></article>
+          </div>
+          <p>Actions — именованные команды-типы; keybinding переводит клавишу в action, а обработчик находится по <strong>focus path</strong>. Стиль — Flexbox и цепочки методов вроде Tailwind. Web-сборка идёт через WebAssembly; по README нужны WebGPU или WebGL2, а многопоточная сборка требует nightly Rust.</p>
+          <div class="callout callout--cyan"><strong>Почему это ядро.</strong> В GPUI нет обязательного набора «Button, Input, Dialog». Он даёт примитивы и правила, а прикладной набор — уже Kit или другая библиотека. См. <a href="history.html">хронологию выделения</a>.</div>
+        </section>
+
+        <section id="kit">
+          <h2><small>02 — ПРИКЛАДНОЙ СЛОЙ</small>Что добавляет GPUI Kit 1.0.0</h2>
+          <p>GPUI Kit вырос из слоя компонентов Longbridge Pro. Его версия 1.0.0 (14.12.2026) — первый стабильный релиз, но семантическое версионирование здесь распространяется на <strong>собственный API Kit</strong>, а не на GPUI. В снимке закреплён <code>gpui = "=0.3.0"</code>.</p>
+          <div class="layers">
+            <div class="layer layer--core"><div class="layer-num">05</div><div><h3>gpui-kit — фасад</h3><p><code>use gpui_kit::*</code>, <code>init</code>, <code>open_window</code>, макросы, <code>test</code>, <code>driver</code>. Фичами выбирается backend: <code>gpui-pre</code> (официальный GPUI) или <code>gpui-fast</code>.</p></div><div class="metric">219 struct<br>1 240 функций</div></div>
+            <div class="layer"><div class="layer-num">04</div><div><h3>gpui-component — styled UI</h3><p>Тема, варианты, размеры, обёртки; компонент держит Base-механику и добавляет presentation. <code>Render</code> — 829 trait-impl, <code>RenderOnce</code> — 270, <code>Styled</code> — 221.</p></div><div class="metric">789 struct<br>6 650 функций</div></div>
+            <div class="layer"><div class="layer-num">04</div><div><h3>gpui-shell — JavaScript-композиция</h3><p>QuickJS VM, <code>SpecArena</code>, <code>RenderSnapshot</code>. Layout, paint, ввод, IME и GPU остаются в Rust; hover/focus/scroll — нативны.</p></div><div class="metric">574 struct<br>3 941 функция</div></div>
+            <div class="layer"><div class="layer-num">03</div><div><h3>gpui-base — поведение</h3><p>Controlled value, focus, keyboard, a11y, геометрия, text/input, overlay, scroll, dock, тема, motion. Не зависит от Component.</p></div><div class="metric">897 struct<br>8 485 функций</div></div>
+            <div class="layer"><div class="layer-num">02</div><div><h3>GPUI 0.3.0 — движок</h3><p>Окна, layout, draw, event loop, платформенный GPU-слой. Версия upstream; здесь не исходники, а Cargo-зависимость.</p></div><div class="metric">pre-1.0<br>upstream</div></div>
+          </div>
+          <p>Боковые пакеты: <code>gpui-fps</code> (кадровая телеметрия), <code>gpui-webview</code> (нативный wry child view), <code>gpui-kit-assets</code> (иконки), <code>gpui-component-macros</code> и <code>gpui-kit-native-http</code>. <code>gpui-component-story</code>, <code>website</code> и 28 примеров — витрина, не продуктовый runtime.</p>
+          <div class="grid grid--3">
+            <div class="card"><span class="tag">41 / 9</span><p>41 Cargo-пакет всего; 9 продуктовых библиотек; 59 normal + 8 dev рёбер; <strong>0 циклов</strong>.</p></div>
+            <div class="card"><span class="tag">36,9% / 26,5% / 18,0%</span><p>Доли <code>gpui-base</code>, <code>gpui-component</code> и <code>gpui-shell</code> в 780 851 expression node. Это объём, а не важность.</p></div>
+            <div class="card"><span class="tag">15,0%</span><p><code>gpui-kit</code> и story вместе дают около 15% expression nodes; в продукте story нет.</p></div>
+          </div>
+        </section>
+
+        <section id="state">
+          <h2><small>03 — ВЛАДЕНИЕ</small>Кто отвечает за состояние</h2>
+          <p>В GPUI Kit три разных механики, которые легко спутать. Выбор между ними — архитектурное решение, а не стилистика.</p>
+          <div class="grid grid--3">
+            <div class="card"><span class="tag">CONTROLLED</span><h3>Значение снаружи</h3><p>Checkbox получает <code>state</code> и вызывает <code>on_change(next_state, ClickEvent)</code>. Он сообщает <em>intent</em>, но не мутирует значение сам. См. «Controlled Value and Intent».</p></div>
+            <div class="card"><span class="tag">ENTITY</span><h3>Долгая жизнь</h3><p><code>Entity&lt;T&gt;</code> — handle, разделяемый между частями приложения. Сложные системы: input, dock, таблица, диалоговая механика.</p></div>
+            <div class="card"><span class="tag">HANDLE / KEYED</span><h3>Локальный или imperative</h3><p><code>DialogHandle</code> — <code>Rc&lt;Cell&lt;bool&gt;&gt;</code>, не Entity. <code>use_keyed_state</code> хранит focus, transition и размеры по <code>ElementId</code>; смена id сбрасывает.</p></div>
+          </div>
+          <h3>Один input — три режима</h3>
+          <p>Не три копии редактора, а <strong>один</strong> обобщённый <code>InputBaseState&lt;M&gt;</code>:</p>
+<pre><code>type InputState    = InputBaseState&lt;InputMode&gt;;
+type TextareaState = InputBaseState&lt;TextareaMode&gt;;
+type EditorState   = InputBaseState&lt;EditorMode&gt;;</code></pre>
+          <p>Разные API дают mode-specific <code>impl</code>-блоки. По LSP: <code>InputBaseState</code> — <strong>588 ссылок</strong> (562 в base), <code>InputModeKind</code> — 73 ссылки и 3 реализации. См. страницу <a href="navigation.html#lsp">«Навигация»</a>.</p>
+        </section>
+
+        <section id="frame">
+          <h2><small>04 — КАДР</small>Путь до первого рендера</h2>
+          <div class="flow">
+            <div class="flow-item"><h3>init</h3><p><code>gpui_kit::init</code> вызывает <code>gpui_component::init</code>, а тот — <code>gpui_base::init</code>.</p></div>
+            <div class="flow-item"><h3>open_window</h3><p>Builder возвращает view; <code>base::Root::new(view, window, cx)</code> обязателен.</p></div>
+            <div class="flow-item"><h3>Root plugins</h3><p><code>RootPlugin</code> — только 2 реализации; Component ставит <code>WindowStateHost</code>.</p></div>
+            <div class="flow-item"><h3>render</h3><p>View → <code>IntoElement</code> → layout → prepaint → paint. Состояние сообщает о себе <code>cx.notify()</code>.</p></div>
+            <div class="flow-item"><h3>snapshot</h3><p>Для ScriptView: dirty → <code>RenderSnapshot</code> → Rust <code>materialize</code>.</p></div>
+          </div>
+          <h3>Правило Shell: скрипт не на каждом кадре</h3>
+          <p><code>ScriptView::render</code> при dirty состоянии строит <code>RenderSnapshot</code> (замороженное описание + <code>SpecArena</code> + generation callbacks). Rust-materializer повторяет его в кадрах. Hover/focus/scroll-стили нативны; в JS идут только явные callback-и. Исключение — видимые строки <code>VirtualList</code>, которые описываются в <code>ScopePhase::Layout</code>.</p>
+          <div class="callout"><strong>Feature-ловушка.</strong> В Cargo default-фичи <code>gpui-shell</code> входит <code>webview</code>, а она включает <code>gpui-fast</code>. Поэтому при анализе всего workspace частенько «включается» второй backend; LSP-слой изолирует официальный <code>gpui-pre</code> в копии. Подробно — <a href="navigation.html#feature">в навигации</a>.</div>
+        </section>
+
+        <section id="crates">
+          <h2><small>05 — ПАКЕТЫ</small>Продуктовые пакеты</h2>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Пакет</th><th>Роль</th><th>struct</th><th>функций</th><th>expr nodes</th></tr></thead>
+              <tbody>
+                <tr><td><code>gpui-base</code></td><td>поведение, state, geometry, text, welcome-системы</td><td>897</td><td>8 485</td><td>288 308</td></tr>
+                <tr><td><code>gpui-component</code></td><td>styled UI, theme, таблицы, diff, графики</td><td>789</td><td>6 650</td><td>207 191</td></tr>
+                <tr><td><code>gpui-shell</code></td><td>QuickJS VM, RenderSnapshot, materialize, capabilities</td><td>574</td><td>3 941</td><td>140 441</td></tr>
+                <tr><td><code>gpui-kit</code></td><td>фасад, init, open_window, test, driver</td><td>219</td><td>1 240</td><td>57 795</td></tr>
+                <tr><td><code>gpui-fps</code></td><td>frame telemetry и FPS</td><td>24</td><td>151</td><td>3 541</td></tr>
+                <tr><td><code>gpui-webview</code></td><td>wry child view; native-only</td><td>9</td><td>84</td><td>2 476</td></tr>
+                <tr><td><code>gpui-kit-assets</code></td><td>bundled icons / assets</td><td>3</td><td>20</td><td>449</td></tr>
+                <tr><td><code>gpui-kit-native-http</code></td><td>reqwest HTTP-клиент для GPUI HttpClient</td><td>3</td><td>21</td><td>733</td></tr>
+                <tr><td><code>gpui-component-macros</code></td><td>proc-macro helper'ы</td><td>1</td><td>11</td><td>300</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sub">Данные AST; продуктовые 9 пакетов — 878 <code>.rs</code> и 486 388 строк. Полная таблица — в <a href="navigation.html#ast">AST-срезе</a>.</p>
+        </section>
+
+        <section id="evidence">
+          <h2><small>06 — ГРАНИЦЫ</small>Что доказано и чего нет</h2>
+          <ul class="checklist">
+            <li><strong>Доказано структурой:</strong> типы, impl-блоки, модули, Cargo-рёбра, 1 030 файлов, 538 454 строки Rust.</li>
+            <li><strong>Доказано смыслом:</strong> definitions/references/implementations LSP (после feature-изоляции), размер функций AST.</li>
+            <li><strong>Не доказано:</strong> поведение в runtime, производительность, количество прошедших тестов, <code>cargo check</code>/сборка.</li>
+            <li><strong>Не доверять README:</strong> в <a href="history.html#claims">Research/Docs vs Code</a> — 13 подтверждённых расхождений с кодом; пример — <code>InputState</code> на самом деле type alias.</li>
+            <li><strong>Не путать:</strong> <code>gpui-fast</code> — отдельный опциональный backend 0.1.23, а не часть официального GPUI 0.3.0.</li>
+          </ul>
+          <div class="quote">Геометрия кода не равна его поведению. Числа помогают выбрать, куда смотреть; отвечать за поведение должны тест, запуск и профилировщик.</div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

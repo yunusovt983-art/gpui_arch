@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPUI — Архитектура GPUI Kit 1.0.0</title>
+<meta name="description" content="GPU-ускоряемый UI на Rust: архитектура GPUI 0.3.0 и GPUI Kit 1.0.0 — 66 заметок, AST, LSP, слои, состояние, рендер, Shell и хронология.">
+<meta name="theme-color" content="#031017">
+<meta property="og:title" content="GPUI — Архитектура GPUI Kit 1.0.0">
+<meta property="og:description" content="GPU-ускоряемый UI на Rust: архитектура GPUI 0.3.0 и GPUI Kit 1.0.0 — 66 заметок, AST, LSP, слои, состояние, рендер, Shell и хронология.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yunusovt983-art.github.io/gpui_arch/">
+<meta property="og:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<link rel="canonical" href="https://yunusovt983-art.github.io/gpui_arch/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body class="page page--index">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="GPUI ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">GPUI ARCH</span><span class="brand-badge">GPUI KIT 1.0.0</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="index.html" aria-current="page">Обзор</a><a href="layers.html">Слои</a><a href="navigation.html">Навигация</a><a href="history.html">Хронология</a><a href="atlas.html">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="index.html" aria-current="page">Обзор</a><a href="layers.html">Слои</a><a href="navigation.html">Навигация</a><a href="history.html">Хронология</a><a href="atlas.html">Атлас</a><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas id="heroGraph" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">GPUI KIT 1.0.0 <span>·</span> UPSTREAM GPUI 0.3.0 <span>·</span> RUST</p>
+      <h1 class="hero-title" id="hero-title">GPUI<br><span class="thin">АРХИТЕКТУРА</span></h1>
+      <p class="hero-lede">GPU-ускоряемый UI-фреймворк для Rust и прикладной слой GPUI Kit: <b>состояние, рендер, ввод, текстовый движок, Shell и навигация по коду</b> — от первого окна до последнего <code>[source:]</code>.</p>
+      <div class="hero-pipeline" aria-label="Паспорт среза">
+        <div class="pipebox"><i>ИСТОЧНИК</i><b>1 030 .rs</b></div>
+        <div class="pipebox"><i>СТРОКИ</i><b>538 454</b></div>
+        <div class="pipebox"><i>ПАКЕТЫ</i><b>41 Cargo</b></div>
+        <div class="pipebox"><i>ДОКАЗАТЕЛЬСТВО</i><b><em>181 цитата</em></b></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="layers.html">Смотреть слои <span class="btn__arrow">→</span></a>
+        <a class="btn" href="navigation.html">Навигация по коду</a>
+        <a class="btn" href="atlas.html">Атлас заметок <span class="btn__arrow">↗</span></a>
+      </div>
+      <p class="hero-hint"><span class="hint-line">Тяните граф — вращение · наведите — имя заметки · клик — строка атласа</span><br><span id="graphStatus">64 узла · 335 связей · wikilinks, не Cargo-граф</span></p>
+      <div class="graph-legend" id="graphLegend" role="group" aria-label="Группы заметок"></div>
+    </div>
+
+    <aside class="hero-side" aria-label="Паспорт исследования">
+      <div class="status-badge">STATIC SNAPSHOT · НЕ БЕНЧМАРК</div>
+      <div class="readout">
+        <h2>КАРТОЧКА СРЕЗА</h2>
+        <dl>
+          <div class="rrow"><dt>СНИМОК</dt><dd>GPUI Kit 1.0.0<em> · 14.12.2026</em></dd></div>
+          <div class="rrow"><dt>ЯДРО</dt><dd>GPUI 0.3.0 <em>pre-1.0</em></dd></div>
+          <div class="rrow"><dt>ПРОФИЛЬ</dt><dd>Rust · GPUI · desktop</dd></div>
+          <div class="rrow"><dt>ВИКИ</dt><dd>66 заметок · 44 диаграммы</dd></div>
+          <div class="rrow"><dt>AST</dt><dd>2 798 struct · 4 697 impl</dd></div>
+          <div class="rrow"><dt>LSP</dt><dd>31 запрос · <span class="ok">0 ошибок</span></dd></div>
+          <div class="rrow"><dt>ПРОВЕРКА</dt><dd class="ok">0 errors · 0 weak</dd></div>
+        </dl>
+        <p class="readout-note">Факты привязаны к <code>reference_GPUI /gpui-kit-1.0.0</code>. Тесты и сборка не запускались; это статический разрез.</p>
+      </div>
+      <div class="pulse">
+        <div class="pulse-head"><h2>ПУЛЬС СТРУКТУРЫ</h2><span>AST · expression nodes</span></div>
+        <div class="pulse-track"></div>
+        <div class="pulse-scale"><span>КРУПНЕЕ</span><span>ЛЕГЧЕ</span></div>
+        <div class="pulse-row"><span>gpui-base</span><i><b style="width:100%"></b></i><em>288 308</em></div>
+        <div class="pulse-row"><span>gpui-component</span><i><b style="width:71.9%"></b></i><em>207 191</em></div>
+        <div class="pulse-row"><span>gpui-shell</span><i><b style="width:48.7%"></b></i><em>140 441</em></div>
+        <div class="pulse-row"><span>story</span><i><b style="width:20.6%"></b></i><em>59 283</em></div>
+        <div class="pulse-row"><span>gpui-kit</span><i><b style="width:20.0%"></b></i><em>57 795</em></div>
+        <p class="readout-note">Доли — относительно <b>gpui-base</b>; <b>780 851</b> expression nodes всего.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="thesis">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">01 — ГРАНИЦА</p>
+      <h2 class="sec-title">Один движок.<br><b>Один прикладной слой.</b></h2>
+      <p class="lead">GPUI рисует и обрабатывает ввод. GPUI Kit добавляет то, что каждое приложение иначе строит заново: поведение, состояние, текст, dock, virtualization, темы и тестовый harness. Это не два конкурирующих фреймворка, а две линии ответственности.</p>
+    </div>
+    <div class="grid grid--2">
+      <article class="card card--accent reveal">
+        <span class="tag">UPSTREAM · GPUI 0.3.0</span>
+        <h3>Движок</h3>
+        <p>Entity и Context, Window, Render, RenderOnce, Element, Actions и focus path, GPU-рендер, платформы. Официальный standalone-репозиторий Zed. <b>Pre-1.0</b>: breaking changes возможны.</p>
+      </article>
+      <article class="card card--orange reveal">
+        <span class="tag">KIT · 1.0.0</span>
+        <h3>Прикладная архитектура</h3>
+        <p><b>gpui-base</b> владеет поведением и геометрией, <b>gpui-component</b> — визуальным языком, <b>gpui-kit</b> — фасадом и сборкой фич, <b>gpui-shell</b> — опциональной QuickJS-композицией.</p>
+      </article>
+    </div>
+    <div class="quote reveal">«Behavior belongs to the foundation. Presentation belongs to the application.»<small>Фраза-ось исследования · ср. Base Behavior and Component Presentation</small></div>
+
+    <div class="flow reveal">
+      <div class="flow-item"><h3><code>init</code></h3><p>Фасад инициализирует Component и Base; <code>gpui-base::init</code> получает тему и глобалы.</p></div>
+      <div class="flow-item"><h3><code>open_window</code></h3><p>View строится и всегда оборачивается в Base <code>Root</code>. Component не подменяет Root.</p></div>
+      <div class="flow-item"><h3><code>RootPlugin</code></h3><p>Presentation-хуки <code>prepare → style → decorate</code>. У WindowStateHost — свой overlay.</p></div>
+      <div class="flow-item"><h3><code>Render</code></h3><p>Entity-view отдаёт <code>IntoElement</code>. GPUI раскладывает, prepaint-ит и рисует.</p></div>
+      <div class="flow-item"><h3><code>RenderSnapshot</code></h3><p>Только при dirty: JS-сценарий → immutable snapshot → Rust materializer.</p></div>
+    </div>
+    <p class="sub" style="margin-top:26px">Ключевые числа: <b>InputBaseState</b> — 454 метода и 107 полей; <b>ShellRuntime</b> — 159 методов; <b>gpui-shell</b> — 140 441 expression node. Подробности — на странице <a href="layers.html">«Слои»</a>.</p>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="numbers">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">02 — МАСШТАБ</p>
+      <h2 class="sec-title">Числа — это<br><b>геометрия кода.</b></h2>
+      <p class="lead">Не рейтинг качества и не производительность. Это размер синтаксического и семантического ландшафта, который прочитан из исходников.</p>
+    </div>
+
+    <div class="stats reveal" aria-label="Ключевые числа снимка">
+      <div class="stat"><b>41</b><span>Cargo-пакет</span><em>9 продуктовых · 2 story · 28 examples</em></div>
+      <div class="stat"><b>1 030</b><span>Rust-файлов</span><em>538 454 строки</em></div>
+      <div class="stat"><b>2 798</b><span>struct в AST</span><em>504 enum · 117 trait</em></div>
+      <div class="stat"><b>4 697</b><span>impl-блоков</span><em>3 085 trait + 1 612 inherent</em></div>
+      <div class="stat"><b>22 343</b><span>функции с телом</span><em>5 266 test-функций</em></div>
+      <div class="stat"><b>780 851</b><span>expression nodes</span><em>228 101 call site</em></div>
+      <div class="stat"><b>44</b><span>Mermaid-схемы</span><em>181 цитата · 0 weak</em></div>
+      <div class="stat"><b>0</b><span>циклов Cargo</span><em>59 normal · 8 dev · 0 build</em></div>
+    </div>
+    <p class="sub" style="margin-top:22px">AST получен <code>syn 2.0.119</code>, LSP — <code>rust-analyzer 1.100.1</code>; 1 030 файлов разобраны без ошибок. Тесты и <code>cargo check</code> не запускались — формулировки об исполнении здесь не утверждаются.</p>
+  </div>
+</section>
+
+<section class="sec" id="lenses">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">03 — НАВИГАЦИЯ</p>
+      <h2 class="sec-title">Три линзы.<br><b>Одна кодовая база.</b></h2>
+      <p class="lead">Лексика отвечает «где слово», AST — «какая форма», LSP — «куда ведёт имя и кто реализует trait». Слои дополняют друг друга и не подменяют честность.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <span class="tag">01 · SYMBOL</span>
+        <span class="big">1 030</span>
+        <h3>Лексический слой</h3>
+        <p>Регулярный проход по строкам: где объявление и какого примерно размера файл. Быстро, дёшево, без типов.</p>
+      </article>
+      <article class="card card--accent reveal">
+        <span class="tag">02 · AST</span>
+        <span class="big">780 851</span>
+        <h3>Синтаксическое дерево</h3>
+        <p>Все struct, enum, trait, impl, функции и выражения. 71 179 пар callee→имя неоднозначны: это ещё не semantic graph.</p>
+      </article>
+      <article class="card card--orange reveal">
+        <span class="tag">03 · LSP</span>
+        <span class="big">31</span>
+        <h3>Semantic-запросы</h3>
+        <p><code>rust-analyzer</code>: definition, references, implementations, callHierarchy, documentSymbol. 0 ошибок запросов, 14,7 с загрузки.</p>
+      </article>
+    </div>
+    <p class="sub" style="margin-top:22px">Пример из LSP: <code>InputBaseState</code> — <b>588</b> ссылок, <code>ShellRuntime</code> — 628, <code>RootPlugin</code> — 6; implementations: <b>2 / 112 / 30 / 3</b>. И это только после feature-изоляции: без неё <code>Render</code> ведёт в <code>gpui-fast</code>, а не в GPUI 0.3.0.</p>
+    <div class="hero-actions" style="margin-top:22px"><a class="btn" href="navigation.html">Как устроена навигация <span class="btn__arrow">→</span></a></div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="hotspots">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="kicker">04 — ТОЧКИ СБОРКИ</p>
+        <h2 class="sec-title">Где живёт<br><b>сложность.</b></h2>
+        <p class="lead">Число методов у типа и размер функции — не оценка качества. Это адреса, откуда начинается чтение и где изменение задевает больше всего.</p>
+        <p class="lead">Топ-5 владельцев методов: <b>InputBaseState</b> (454), <b>ShellRuntime</b> (159), <b>TableState</b> (111), <b>DiffState</b> (97), <b>CarouselState</b> (81).</p>
+        <p class="sub">Самые тяжёлые файлы по expression nodes: <code>input/base/state.rs</code> 32 860 · <code>input/base/element.rs</code> 23 289 · <code>shell/tests/render.rs</code> 16 562 · <code>engine/quickjs/mod.rs</code> 16 129 · <code>text_selection.rs</code> 13 686.</p>
+      </div>
+      <div class="bars reveal" aria-label="Типы по числу методов">
+        <div class="bar-row"><span>InputBaseState</span><i><b style="width:100%"></b></i><em>454</em></div>
+        <div class="bar-row"><span>ShellRuntime</span><i><b style="width:35%"></b></i><em>159</em></div>
+        <div class="bar-row"><span>TableState</span><i><b style="width:24.4%"></b></i><em>111</em></div>
+        <div class="bar-row"><span>DiffState</span><i><b style="width:21.4%"></b></i><em>97</em></div>
+        <div class="bar-row"><span>CarouselState</span><i><b style="width:17.8%"></b></i><em>81</em></div>
+        <div class="bar-row"><span>DockArea</span><i><b style="width:16.7%"></b></i><em>76</em></div>
+        <div class="bar-row"><span>TextViewState</span><i><b style="width:15.9%"></b></i><em>72</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="next">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">05 — ДАЛЬШЕ</p>
+      <h2 class="sec-title">Следующая остановка.</h2>
+    </div>
+    <div class="grid grid--4">
+      <a class="card reveal" href="layers.html"><span class="tag">01</span><h3>Слои</h3><p>От GPU до Component, от Entity до RenderSnapshot. Карта владения и три несущих решения.</p></a>
+      <a class="card reveal" href="navigation.html"><span class="tag">02</span><h3>Навигация</h3><p>Symbol → AST → LSP. Как спрашивать definition, references и callHierarchy; что они не доказывают.</p></a>
+      <a class="card reveal" href="history.html"><span class="tag">03</span><h3>Хронология</h3><p>9–19 декабря 2026: выделение GPUI, GPUI Kit 1.0.0 и что изменилось в governance и лицензиях.</p></a>
+      <a class="card reveal" href="atlas.html"><span class="tag">04</span><h3>Атлас</h3><p>Все 66 заметок с поиском, группами и возможностью читать полный текст каждой.</p></a>
+    </div>
+    <p class="sub" style="margin-top:24px">Отдельный честный слой: <a href="navigation.html#limits">границы доказательств</a> и <a href="history.html#claims">проверка утверждений OpenNET</a>. В снимке отмечены 13 расхождений docs-versus-code.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">GPUI ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/gpui_arch</a> · <a href="index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">GPUI Kit 1.0.0 · upstream GPUI 0.3.0 · 66 заметок · 44 Mermaid-диаграммы · 181 проверенная цитата · 0 ошибок валидации. Снимок 2026-12-19. Не бенчмарк: тесты и сборка не запускались.</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+<script src="assets/graph-data.js" defer></script><script src="assets/graph.js" defer></script>
+</body>
+</html>

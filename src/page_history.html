@@ -1,0 +1,113 @@
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">GPUI ARCH</a><i>›</i><span>Хронология</span></p>
+    <h1>9 → 19<br><span>ДЕКАБРЯ 2026</span></h1>
+    <p class="lede">Десять дней, за которые GPUI переехал в отдельный репозиторий, GPUI Kit получил 1.0.0, а OpenNET написал об этом новость. Что подтверждают первоисточники и где заканчивается факт.</p>
+  </div>
+</header>
+
+<div class="doc">
+  <div class="wrap">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Содержание страницы">
+        <h2>На этой странице</h2>
+        <a href="#timeline">Хронология</a>
+        <a href="#versions">Две версии</a>
+        <a href="#governance">Управление</a>
+        <a href="#claims">Проверка утверждений</a>
+        <a href="#sources">Источники</a>
+      </nav>
+
+      <div class="doc-main">
+        <section id="timeline">
+          <h2><small>01 — ВРЕМЯ</small>Как это произошло</h2>
+          <ol class="timeline">
+            <li>
+              <time datetime="2022-06-20">20 июня 2022</time>
+              <h3>Репозиторий <code>zed-industries/gpui</code> создан</h3>
+              <p>Задолго до выделения: репозиторий уже существовал, но GPUI жил внутри Zed и выпускался по его расписанию. Crate <code>gpui</code> создан 23 июня 2022; до 2026 года у него было 8 версий.</p>
+            </li>
+            <li>
+              <time datetime="2026-12-09">9 декабря 2026</time>
+              <h3>GPUI выходит из Zed · 0.3.0 · gpui.rs</h3>
+              <p><a href="https://zed.dev/blog/gpui-own-repository" target="_blank" rel="noopener">Блог Натана Собо</a>: собственный репозиторий, Apache-2.0, новый релиз в crates.io, сайт <code>gpui.rs</code>, документация и примеры. В репозиторий положены <code>AGENTS.md</code> и skills для кодинг-агентов.</p>
+            </li>
+            <li>
+              <time datetime="2026-12-09">9 декабря 2026</time>
+              <h3>Почему сейчас</h3>
+              <p>Delta нужна web-версия — то же Rust-приложение компилируется в WebAssembly. Второй проект поднял планку к GPUI; одновременно модели научились писать Rust лучше, и стоимость входа для новых команд снизилась. Отдельный репозиторий проще использовать, сопровождать и показывать.</p>
+            </li>
+            <li>
+              <time datetime="2026-12-14">14 декабря 2026</time>
+              <h3>GPUI Kit 1.0.0 — первый стабильный релиз</h3>
+              <p>Первый стабильный <strong>Kit</strong>, не GPUI. С этого релиза собственный API Kit следует semver; обновления GPUI — только в minor-релизах с перечнем изменений. Default-backend переехал с <code>gpui-pre</code> snapshots на официальный GPUI 0.3.0; имя фичи сохранилось.</p>
+            </li>
+            <li>
+              <time datetime="2026-12-15">15 декабря 2026</time>
+              <h3>Новость OpenNET</h3>
+              <p>Русский пересказ события. Полезен как сводка, но не первичный источник: даты, лицензии и governance следует сверять по блогу, crates.io и GitHub, а не по новости.</p>
+            </li>
+            <li>
+              <time datetime="2026-12-19">19 декабря 2026</time>
+              <h3>Снимок, AST и LSP</h3>
+              <p>Эта вики: GPUI Kit 1.0.0, 1 030 <code>.rs</code>, 538 454 строки, 66 заметок, 44 Mermaid-диаграммы, 181 цитата. Поверх документации — <code>syn</code>, <code>rust-analyzer</code> и проверяемые <code>[source:]</code>.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="versions">
+          <h2><small>02 — НЕ ПУТАТЬ</small>Два разных номера</h2>
+          <div class="grid grid--2">
+            <article class="card card--accent"><span class="tag">UPSTREAM · 0.3.0</span><span class="big">0.3.0</span><h3>GPUI</h3><p>9 декабря 2026. Движок: App, Entity, Context, Window, Render, Element, Actions, GPU. <strong>Pre-1.0</strong>: breaking changes возможны, MSRV не обещан. 8 версий на crates.io с 2022 года; этот релиз — новый канал поставки, а не 1.0.</p></article>
+            <article class="card card--orange"><span class="tag">LAB · 1.0.0</span><span class="big">1.0.0</span><h3>GPUI Kit</h3><p>14 декабря 2026. Надстройка: base, component, shell, facade, assets, fps, webview. Semver только для <strong>собственного</strong> API Kit. В снимке <code>gpui = "=0.3.0"</code>; <code>gpui-fast</code> 0.1.23 — опциональный отдельный backend.</p></article>
+          </div>
+          <p>В локальном <code>reference/gpui</code> лежит ещё более ранний upstream <strong>0.2.2</strong> — это не версия, на которую закреплён снимок Kit. Не смешивай два reference-каталога.</p>
+          <div class="callout"><strong>«Стабильный» — про что?</strong> Для GPUI Kit 1.0.0 — про контракт Kit. GPUI 0.3.0 остаётся pre-1.0; его breaking changes возможны. Это разные шкалы стабильности.</div>
+        </section>
+
+        <section id="governance">
+          <h2><small>03 — УПРАВЛЕНИЕ</small>Кто держит ядро</h2>
+          <div class="quote">«Zed maintains GPUI's core and keeps merge rights. … We have started talking with companies that are adopting GPUI about sharing that responsibility.»<small>Zed Blog · GPUI Has Its Own Repository · 9 декабря 2026</small></div>
+          <ul>
+            <li><strong>Сейчас:</strong> Zed поддерживает ядро и держит merge rights. Zed и Delta используют GPUI каждый день и первыми ловят регрессии.</li>
+            <li><strong>Вклад:</strong> баг-фиксы, документация, примеры и performance work с бенчмарками — welcome; новые core-фичи начинать с обсуждения.</li>
+            <li><strong>Экосистема:</strong> компонентные наборы, графики и темы живут вне ядра — их авторы публикуют в своих репозиториях, сайт может показать.</li>
+            <li><strong>Будущее:</strong> начатые разговоры о разделении ответственности с компаниями — намерение, без даты, фонда и выборной структуры.</li>
+          </ul>
+          <p>Лицензия кода — <strong>Apache-2.0</strong>. GitHub API при этом может показывать license <code>other/NOASSERTION</code> из-за смешанных лицензий ассетов и шрифтов: README явно перечисляет CC BY-SA 3.0 и Lucide-адаптацию. Это не отменяет лицензию ядра.</p>
+        </section>
+
+        <section id="claims">
+          <h2><small>04 — СВЕРКА</small>Где OpenNET прав, а где нет</h2>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead><tr><th>Утверждение новости</th><th>Проверка</th></tr></thead>
+              <tbody>
+                <tr><td>GPUI вынесен в отдельный репозиторий, Apache 2.0</td><td>Подтверждено блогом Zed (09.12.2026), README, crates.io.</td></tr>
+                <tr><td>Новый сайт <code>gpui.rs</code>, релизы в crates.io</td><td>Подтверждено: 0.3.0, docs/examples/community.</td></tr>
+                <tr><td>«Намерены перейти к совместной модели управления»</td><td>Только намерение: Zed сохраняет merge rights; разговоры идут, механизма и сроков нет.</td></tr>
+                <tr><td>«120 fps / нажатия за миллисекунды»</td><td>Проектировочная цель, не измеренный бенчмарк. Сайт говорит «новый кадр каждые 8 мс».</td></tr>
+                <tr><td>«75 компонентов»</td><td>Маркетинговая оценка README; не число Rust-модулей. В снимке 87 <code>mod</code> верхнего уровня, 260 <code>IntoElement</code> derive.</td></tr>
+                <tr><td>«Atom/Electron background»</td><td>Биографический контекст; техническое описание GPUI — README, документация и код.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sub">Полная версия — в заметке «GPUI Launch 2026». Здесь важно не превращать вторичный пересказ в доказательство.</p>
+        </section>
+
+        <section id="sources">
+          <h2><small>05 — ИСТОЧНИКИ</small>Куда смотреть</h2>
+          <ul>
+            <li><a href="https://zed.dev/blog/gpui-own-repository" target="_blank" rel="noopener">Zed Blog — GPUI Has Its Own Repository</a> — 9 декабря 2026, Nathan Sobo: лицензия, мотивация, governance.</li>
+            <li><a href="https://gpui.rs/docs/" target="_blank" rel="noopener">gpui.rs/docs</a> и <a href="https://gpui.rs/docs/reference/versioning/" target="_blank" rel="noopener">Versioning</a> — Core concepts, платформы, pre-1.0.</li>
+            <li><a href="https://crates.io/crates/gpui" target="_blank" rel="noopener">crates.io/crates/gpui</a> — 0.3.0, дата, license, 8 версий.</li>
+            <li><a href="https://github.com/zed-industries/gpui" target="_blank" rel="noopener">github.com/zed-industries/gpui</a> — README, examples, AGENTS.md.</li>
+            <li><a href="https://gpui-kit.com/versions/main/releases/#v1.0.0" target="_blank" rel="noopener">GPUI Kit 1.0.0 release notes</a> — semver Kit, переход на GPUI 0.3.0.</li>
+            <li><a href="https://www.opennet.ru/opennews/art.shtml?num=66928" target="_blank" rel="noopener">OpenNET · 15.12.2026</a> — вторичная русская сводка.</li>
+          </ul>
+          <p class="sub">Данные GitHub и crates.io меняются; это моментальный срез, проверенный 19–20 декабря 2026.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
