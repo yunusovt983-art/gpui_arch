@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепции GPUI Kit — 8 базовых моделей</title>
+<meta name="description" content="8 концепций GPUI Kit: Entity и keyed state, Behavior vs Presentation, render snapshot, capability grant, presence, style state и контролируемое значение.">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:site_name" content="GPUI ARCH">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Концепции GPUI Kit — 8 базовых моделей">
+<meta property="og:description" content="8 концепций GPUI Kit: Entity и keyed state, Behavior vs Presentation, render snapshot, capability grant, presence, style state и контролируемое значение.">
+<meta property="og:url" content="https://yunusovt983-art.github.io/gpui_arch/categories/concepts/">
+<meta property="og:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GPUI ARCH — архитектурная вики GPUI Kit 1.0.0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Концепции GPUI Kit — 8 базовых моделей">
+<meta name="twitter:description" content="8 концепций GPUI Kit: Entity и keyed state, Behavior vs Presentation, render snapshot, capability grant, presence, style state и контролируемое значение.">
+<meta name="twitter:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta name="twitter:image:alt" content="GPUI ARCH — архитектурная вики GPUI Kit 1.0.0">
+<link rel="canonical" href="https://yunusovt983-art.github.io/gpui_arch/categories/concepts/">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="icon" href="../../favicon.svg?v=4b08d9d3a4" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=209ee93aa8">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/gpui_arch/#website","url":"https://yunusovt983-art.github.io/gpui_arch/","name":"GPUI — Архитектура GPUI Kit 1.0.0","alternateName":"GPUI ARCH","description":"GPU-ускоряемый UI на Rust: архитектура GPUI 0.3.0 и GPUI Kit 1.0.0 — 66 заметок, AST, LSP, слои, состояние, рендер, Shell и хронология.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/gpui_arch"],"publisher":{"@type":"Organization","name":"GPUI ARCH","url":"https://yunusovt983-art.github.io/gpui_arch/","sameAs":["https://github.com/yunusovt983-art/gpui_arch"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/gpui_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"CollectionPage","@id":"https://yunusovt983-art.github.io/gpui_arch/categories/concepts/#webpage","url":"https://yunusovt983-art.github.io/gpui_arch/categories/concepts/","name":"Концепции GPUI Kit — 8 базовых моделей","description":"8 концепций GPUI Kit: Entity и keyed state, Behavior vs Presentation, render snapshot, capability grant, presence, style state и контролируемое значение.","isPartOf":{"@id":"https://yunusovt983-art.github.io/gpui_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-19","isAccessibleForFree":true,"about":{"@type":"Thing","name":"GPUI Kit 1.0.0 / GPUI 0.3.0"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/gpui_arch/og.jpg","url":"https://yunusovt983-art.github.io/gpui_arch/og.jpg","width":1200,"height":630,"caption":"GPUI ARCH — архитектурная вики GPUI Kit 1.0.0"},"breadcrumb":{"@id":"https://yunusovt983-art.github.io/gpui_arch/categories/concepts/#breadcrumb"},"mainEntity":{"@id":"https://yunusovt983-art.github.io/gpui_arch/categories/concepts/#note-list"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/gpui_arch/categories/concepts/#breadcrumb","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://yunusovt983-art.github.io/gpui_arch/"},{"@type":"ListItem","position":2,"name":"Атлас","item":"https://yunusovt983-art.github.io/gpui_arch/atlas.html"},{"@type":"ListItem","position":3,"name":"Концепции","item":"https://yunusovt983-art.github.io/gpui_arch/categories/concepts/"}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/gpui_arch/#site-nav","name":"Основная навигация","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/gpui_arch/"}},{"@type":"ListItem","position":2,"name":"Слои","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/layers.html#nav-layers","name":"Слои","url":"https://yunusovt983-art.github.io/gpui_arch/layers.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/gpui_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Хронология","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/history.html#nav-history","name":"Хронология","url":"https://yunusovt983-art.github.io/gpui_arch/history.html"}},{"@type":"ListItem","position":5,"name":"Применение","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html#nav-usecases","name":"Применение","url":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html"}},{"@type":"ListItem","position":6,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/gpui_arch/atlas.html"}}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/gpui_arch/categories/concepts/#note-list","name":"Заметки категории «Концепции»","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Behavior vs Presentation","url":"https://yunusovt983-art.github.io/gpui_arch/note-behavior-vs-presentation.html"},{"@type":"ListItem","position":2,"name":"Entity and Keyed State","url":"https://yunusovt983-art.github.io/gpui_arch/note-entity-and-keyed-state.html"},{"@type":"ListItem","position":3,"name":"Presence and Reduced Motion","url":"https://yunusovt983-art.github.io/gpui_arch/note-presence-and-reduced-motion.html"},{"@type":"ListItem","position":4,"name":"Controlled Value and Intent","url":"https://yunusovt983-art.github.io/gpui_arch/note-controlled-value-and-intent.html"},{"@type":"ListItem","position":5,"name":"Style State and Tokens","url":"https://yunusovt983-art.github.io/gpui_arch/note-style-state-and-tokens.html"},{"@type":"ListItem","position":6,"name":"Capability Grant","url":"https://yunusovt983-art.github.io/gpui_arch/note-capability-grant.html"},{"@type":"ListItem","position":7,"name":"Scroll Viewport","url":"https://yunusovt983-art.github.io/gpui_arch/note-scroll-viewport.html"},{"@type":"ListItem","position":8,"name":"Render Snapshot","url":"https://yunusovt983-art.github.io/gpui_arch/note-render-snapshot.html"}]}]}</script>
+</head>
+<body class="page page--atlas">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="GPUI ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">GPUI ARCH</span><span class="brand-badge">GPUI KIT 1.0.0</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="../../index.html">Обзор</a><a href="../../layers.html">Слои</a><a href="../../navigation.html">Навигация</a><a href="../../history.html">Хронология</a><a href="../../use-cases.html">Применение</a><a href="../../atlas.html" aria-current="page">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="../../index.html">Обзор</a><a href="../../layers.html">Слои</a><a href="../../navigation.html">Навигация</a><a href="../../history.html">Хронология</a><a href="../../use-cases.html">Применение</a><a href="../../atlas.html" aria-current="page">Атлас</a><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../index.html">GPUI ARCH</a><i>›</i><a href="../../atlas.html">Атлас</a><i>›</i><span>Концепции</span></p>
+    <h1>КОНЦЕПЦИИ<br><span>8 заметок</span></h1>
+    <p class="lede">8 концепций GPUI Kit: Entity и keyed state, Behavior vs Presentation, render snapshot, capability grant, presence, style state и контролируемое значение.</p>
+  </div>
+</header>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <p class="kicker">КАТЕГОРИЯ · GPUI KIT 1.0.0</p>
+    <div class="atlas-grid">
+<a class="atlas-card" href="../../note-behavior-vs-presentation.html"><span class="ac-group" style="--gc:#6250b5">Концепции <i></i></span><h3>Behavior vs Presentation <span class="ac-arrow">→</span></h3><p>8 связей · Concepts/Behavior vs Presentation.md</p></a>
+<a class="atlas-card" href="../../note-entity-and-keyed-state.html"><span class="ac-group" style="--gc:#6250b5">Концепции <i></i></span><h3>Entity and Keyed State <span class="ac-arrow">→</span></h3><p>8 связей · Concepts/Entity and Keyed State.md</p></a>
+<a class="atlas-card" href="../../note-presence-and-reduced-motion.html"><span class="ac-group" style="--gc:#6250b5">Концепции <i></i></span><h3>Presence and Reduced Motion <span class="ac-arrow">→</span></h3><p>8 связей · Concepts/Presence and Reduced Motion.md</p></a>
+<a class="atlas-card" href="../../note-controlled-value-and-intent.html"><span class="ac-group" style="--gc:#6250b5">Концепции <i></i></span><h3>Controlled Value and Intent <span class="ac-arrow">→</span></h3><p>7 связей · Concepts/Controlled Value and Intent.md</p></a>
+<a class="atlas-card" href="../../note-style-state-and-tokens.html"><span class="ac-group" style="--gc:#6250b5">Концепции <i></i></span><h3>Style State and Tokens <span class="ac-arrow">→</span></h3><p>6 связей · Concepts/Style State and Tokens.md</p></a>
+<a class="atlas-card" href="../../note-capability-grant.html"><span class="ac-group" style="--gc:#6250b5">Концепции <i></i></span><h3>Capability Grant <span class="ac-arrow">→</span></h3><p>4 связей · Concepts/Capability Grant.md</p></a>
+<a class="atlas-card" href="../../note-scroll-viewport.html"><span class="ac-group" style="--gc:#6250b5">Концепции <i></i></span><h3>Scroll Viewport <span class="ac-arrow">→</span></h3><p>4 связей · Concepts/Scroll Viewport.md</p></a>
+<a class="atlas-card" href="../../note-render-snapshot.html"><span class="ac-group" style="--gc:#6250b5">Концепции <i></i></span><h3>Render Snapshot <span class="ac-arrow">→</span></h3><p>3 связей · Concepts/Render Snapshot.md</p></a>
+    </div>
+    <div class="category-foot">
+      <a class="btn" href="../../atlas.html">← Весь атлас</a>
+      <a class="btn" href="../../index.html">На главную</a>
+    </div>
+    <nav class="category-nav" aria-label="Другие категории">
+      <p class="kicker">ДРУГИЕ КАТЕГОРИИ</p>
+      <div class="category-nav-links"><a href="../../categories/architecture/">Архитектура <small>24</small></a><a href="../../categories/deep-dives/">Deep Dives <small>7</small></a><a href="../../categories/concepts/">Концепции <small>8</small></a><a href="../../categories/crates/">Крейты <small>9</small></a><a href="../../categories/indexes/">Индексы <small>9</small></a><a href="../../categories/research/">Исследования <small>5</small></a><a href="../../categories/entry/">Вход <small>2</small></a><a href="../../categories/service/">Служебные <small>2</small></a></div>
+    </nav>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">GPUI ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/gpui_arch</a> · <a href="../../index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">GPUI Kit 1.0.0 · upstream GPUI 0.3.0 · 66 заметок · 44 Mermaid-диаграммы · 181 проверенная цитата · 0 ошибок валидации. Снимок 2026-12-19. Не бенчмарк: тесты и сборка не запускались.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js?v=ec1846c34c" defer></script>
+</body>
+</html>

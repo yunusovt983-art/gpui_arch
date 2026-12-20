@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform and WASM Target — Архитектура GPUI</title>
+<meta name="description" content="Platform and WASM Target: Снимок рассчитан на desktop (macOS, Linux/X11+Wayland, Windows) и был частично портирован на wasm32-unknown-unknown. Это не…">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:site_name" content="GPUI ARCH">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Platform and WASM Target — Архитектура GPUI">
+<meta property="og:description" content="Platform and WASM Target: Снимок рассчитан на desktop (macOS, Linux/X11+Wayland, Windows) и был частично портирован на wasm32-unknown-unknown. Это не…">
+<meta property="og:url" content="https://yunusovt983-art.github.io/gpui_arch/note-platform-and-wasm-target.html">
+<meta property="og:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GPUI ARCH — Platform and WASM Target">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Platform and WASM Target — Архитектура GPUI">
+<meta name="twitter:description" content="Platform and WASM Target: Снимок рассчитан на desktop (macOS, Linux/X11+Wayland, Windows) и был частично портирован на wasm32-unknown-unknown. Это не…">
+<meta name="twitter:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta name="twitter:image:alt" content="GPUI ARCH — Platform and WASM Target">
+<link rel="canonical" href="https://yunusovt983-art.github.io/gpui_arch/note-platform-and-wasm-target.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="icon" href="favicon.svg?v=4b08d9d3a4" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=209ee93aa8">
+<script>window.GPUI_NOTE_ID="platform-and-wasm-target";</script><script src="assets/notes-data.js?v=dd6f59ffed" defer></script><script src="assets/note.js?v=b5f1ffa84f" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/gpui_arch/#website","url":"https://yunusovt983-art.github.io/gpui_arch/","name":"GPUI — Архитектура GPUI Kit 1.0.0","alternateName":"GPUI ARCH","description":"GPU-ускоряемый UI на Rust: архитектура GPUI 0.3.0 и GPUI Kit 1.0.0 — 66 заметок, AST, LSP, слои, состояние, рендер, Shell и хронология.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/gpui_arch"],"publisher":{"@type":"Organization","name":"GPUI ARCH","url":"https://yunusovt983-art.github.io/gpui_arch/","sameAs":["https://github.com/yunusovt983-art/gpui_arch"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/gpui_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://yunusovt983-art.github.io/gpui_arch/note-platform-and-wasm-target.html#webpage","url":"https://yunusovt983-art.github.io/gpui_arch/note-platform-and-wasm-target.html","name":"Platform and WASM Target — Архитектура GPUI","description":"Platform and WASM Target: Снимок рассчитан на desktop (macOS, Linux/X11+Wayland, Windows) и был частично портирован на wasm32-unknown-unknown. Это не…","isPartOf":{"@id":"https://yunusovt983-art.github.io/gpui_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-19","isAccessibleForFree":true,"about":{"@type":"Thing","name":"GPUI Kit 1.0.0 / GPUI 0.3.0"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/gpui_arch/og.jpg","url":"https://yunusovt983-art.github.io/gpui_arch/og.jpg","width":1200,"height":630,"caption":"GPUI ARCH — архитектурная вики GPUI Kit 1.0.0"},"breadcrumb":{"@id":"https://yunusovt983-art.github.io/gpui_arch/note-platform-and-wasm-target.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/gpui_arch/note-platform-and-wasm-target.html#breadcrumb","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://yunusovt983-art.github.io/gpui_arch/"},{"@type":"ListItem","position":2,"name":"Атлас","item":"https://yunusovt983-art.github.io/gpui_arch/atlas.html"},{"@type":"ListItem","position":3,"name":"Архитектура","item":"https://yunusovt983-art.github.io/gpui_arch/categories/architecture/"},{"@type":"ListItem","position":4,"name":"Platform and WASM Target","item":"https://yunusovt983-art.github.io/gpui_arch/note-platform-and-wasm-target.html"}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/gpui_arch/#site-nav","name":"Основная навигация","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/gpui_arch/"}},{"@type":"ListItem","position":2,"name":"Слои","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/layers.html#nav-layers","name":"Слои","url":"https://yunusovt983-art.github.io/gpui_arch/layers.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/gpui_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Хронология","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/history.html#nav-history","name":"Хронология","url":"https://yunusovt983-art.github.io/gpui_arch/history.html"}},{"@type":"ListItem","position":5,"name":"Применение","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html#nav-usecases","name":"Применение","url":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html"}},{"@type":"ListItem","position":6,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/gpui_arch/atlas.html"}}]}]}</script>
+</head>
+<body class="page page--atlas">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="GPUI ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">GPUI ARCH</span><span class="brand-badge">GPUI KIT 1.0.0</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="index.html">Обзор</a><a href="layers.html">Слои</a><a href="navigation.html">Навигация</a><a href="history.html">Хронология</a><a href="use-cases.html">Применение</a><a href="atlas.html" aria-current="page">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="index.html">Обзор</a><a href="layers.html">Слои</a><a href="navigation.html">Навигация</a><a href="history.html">Хронология</a><a href="use-cases.html">Применение</a><a href="atlas.html" aria-current="page">Атлас</a><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<article class="note-shell" aria-labelledby="noteTitle">
+  <nav class="crumbs note-crumbs" aria-label="Хлебные крошки"><a href="index.html">GPUI ARCH</a><i>›</i><a href="atlas.html">Атлас</a><i>›</i><a href="categories/architecture/">Архитектура</a><i>›</i><span>Platform and WASM Target</span></nav>
+
+  <p class="note-kicker" id="noteKicker">Архитектура · Architecture/Platform and WASM Target.md</p>
+  <h1 class="note-title" id="noteTitle">Platform and WASM Target</h1>
+  <div class="note-info" id="noteInfo"></div>
+  <div class="note-body" id="noteBody"><p class="note-loading">Читаю атлас…</p><p>Снимок рассчитан на desktop (macOS, Linux/X11+Wayland, Windows) и был частично портирован на wasm32-unknown-unknown. Это не отдельная кодовая база: платформы выбираются Cargo-фичами, cfg(targetfamily = &quot;wasm&quot;) и explicit platform reexport&#x27;ами из gpui-kit. gpui-pre и gpui-fast — две взаимозаменяемые реализации; все остальные различия строятся поверх них…</p></div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">GPUI ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/gpui_arch</a> · <a href="index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">GPUI Kit 1.0.0 · upstream GPUI 0.3.0 · 66 заметок · 44 Mermaid-диаграммы · 181 проверенная цитата · 0 ошибок валидации. Снимок 2026-12-19. Не бенчмарк: тесты и сборка не запускались.</p>
+  </div>
+</footer>
+<script src="assets/app.js?v=ec1846c34c" defer></script>
+</body>
+</html>

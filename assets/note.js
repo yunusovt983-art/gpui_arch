@@ -1,7 +1,8 @@
 (() => {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DATA = window.GPUI_NOTES;
   const body = document.getElementById('noteBody');
-  const id = new URLSearchParams(location.search).get('id');
+  const id = window.GPUI_NOTE_ID || new URLSearchParams(location.search).get('id');
   const n = DATA && id ? DATA[id] : null;
   if (!n) {
     document.getElementById('noteTitle').textContent = 'Заметка не найдена';
@@ -17,8 +18,8 @@
   const links = document.createElement('details');
   links.className = 'note-links';
   links.innerHTML = '<summary>Связи заметки · ' + (n.out.length + n.inn.length) + '</summary>' +
-    (n.out.length ? '<p><b>Ссылается на</b>: ' + n.out.map(x => `<a href="note.html?id=${encodeURIComponent(x.id)}">${x.title}</a>`).join(' · ') + '</p>' : '') +
-    (n.inn.length ? '<p><b>Ссылаются сюда</b>: ' + n.inn.map(x => `<a href="note.html?id=${encodeURIComponent(x.id)}">${x.title}</a>`).join(' · ') + '</p>' : '');
+    (n.out.length ? '<p><b>Ссылается на</b>: ' + n.out.map(x => `<a href="note-${encodeURIComponent(x.id)}.html">${esc(x.title)}</a>`).join(' · ') + '</p>' : '') +
+    (n.inn.length ? '<p><b>Ссылаются сюда</b>: ' + n.inn.map(x => `<a href="note-${encodeURIComponent(x.id)}.html">${esc(x.title)}</a>`).join(' · ') + '</p>' : '');
   document.getElementById('noteInfo').after(links);
 
   const script = src => new Promise((ok, no) => {
@@ -40,7 +41,6 @@
       await loadMarked();
       body.innerHTML = window.marked.parse(n.md, {gfm: true, headerIds: false, mangle: false});
       body.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
-      body.querySelectorAll('a[href^="note.html"]').forEach(a => { if (!a.getAttribute('href').includes('?')) a.href = 'note.html'; });
       const blocks = [...body.querySelectorAll('pre > code.language-mermaid')];
       if (blocks.length) {
         const holders = blocks.map(code => {

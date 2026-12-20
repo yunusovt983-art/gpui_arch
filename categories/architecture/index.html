@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архитектура GPUI Kit 1.0.0 — 24 заметки</title>
+<meta name="description" content="24 заметки об архитектуре GPUI Kit 1.0.0: владение состоянием, путь кадра, рендер, ввод, текст, Shell, Dock, окна и платформы.">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:site_name" content="GPUI ARCH">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Архитектура GPUI Kit 1.0.0 — 24 заметки">
+<meta property="og:description" content="24 заметки об архитектуре GPUI Kit 1.0.0: владение состоянием, путь кадра, рендер, ввод, текст, Shell, Dock, окна и платформы.">
+<meta property="og:url" content="https://yunusovt983-art.github.io/gpui_arch/categories/architecture/">
+<meta property="og:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GPUI ARCH — архитектурная вики GPUI Kit 1.0.0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Архитектура GPUI Kit 1.0.0 — 24 заметки">
+<meta name="twitter:description" content="24 заметки об архитектуре GPUI Kit 1.0.0: владение состоянием, путь кадра, рендер, ввод, текст, Shell, Dock, окна и платформы.">
+<meta name="twitter:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta name="twitter:image:alt" content="GPUI ARCH — архитектурная вики GPUI Kit 1.0.0">
+<link rel="canonical" href="https://yunusovt983-art.github.io/gpui_arch/categories/architecture/">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="icon" href="../../favicon.svg?v=4b08d9d3a4" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=209ee93aa8">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/gpui_arch/#website","url":"https://yunusovt983-art.github.io/gpui_arch/","name":"GPUI — Архитектура GPUI Kit 1.0.0","alternateName":"GPUI ARCH","description":"GPU-ускоряемый UI на Rust: архитектура GPUI 0.3.0 и GPUI Kit 1.0.0 — 66 заметок, AST, LSP, слои, состояние, рендер, Shell и хронология.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/gpui_arch"],"publisher":{"@type":"Organization","name":"GPUI ARCH","url":"https://yunusovt983-art.github.io/gpui_arch/","sameAs":["https://github.com/yunusovt983-art/gpui_arch"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/gpui_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"CollectionPage","@id":"https://yunusovt983-art.github.io/gpui_arch/categories/architecture/#webpage","url":"https://yunusovt983-art.github.io/gpui_arch/categories/architecture/","name":"Архитектура GPUI Kit 1.0.0 — 24 заметки","description":"24 заметки об архитектуре GPUI Kit 1.0.0: владение состоянием, путь кадра, рендер, ввод, текст, Shell, Dock, окна и платформы.","isPartOf":{"@id":"https://yunusovt983-art.github.io/gpui_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-19","isAccessibleForFree":true,"about":{"@type":"Thing","name":"GPUI Kit 1.0.0 / GPUI 0.3.0"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/gpui_arch/og.jpg","url":"https://yunusovt983-art.github.io/gpui_arch/og.jpg","width":1200,"height":630,"caption":"GPUI ARCH — архитектурная вики GPUI Kit 1.0.0"},"breadcrumb":{"@id":"https://yunusovt983-art.github.io/gpui_arch/categories/architecture/#breadcrumb"},"mainEntity":{"@id":"https://yunusovt983-art.github.io/gpui_arch/categories/architecture/#note-list"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/gpui_arch/categories/architecture/#breadcrumb","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://yunusovt983-art.github.io/gpui_arch/"},{"@type":"ListItem","position":2,"name":"Атлас","item":"https://yunusovt983-art.github.io/gpui_arch/atlas.html"},{"@type":"ListItem","position":3,"name":"Архитектура","item":"https://yunusovt983-art.github.io/gpui_arch/categories/architecture/"}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/gpui_arch/#site-nav","name":"Основная навигация","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/gpui_arch/"}},{"@type":"ListItem","position":2,"name":"Слои","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/layers.html#nav-layers","name":"Слои","url":"https://yunusovt983-art.github.io/gpui_arch/layers.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/gpui_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Хронология","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/history.html#nav-history","name":"Хронология","url":"https://yunusovt983-art.github.io/gpui_arch/history.html"}},{"@type":"ListItem","position":5,"name":"Применение","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html#nav-usecases","name":"Применение","url":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html"}},{"@type":"ListItem","position":6,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/gpui_arch/atlas.html"}}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/gpui_arch/categories/architecture/#note-list","name":"Заметки категории «Архитектура»","numberOfItems":24,"itemListElement":[{"@type":"ListItem","position":1,"name":"State Ownership and Control","url":"https://yunusovt983-art.github.io/gpui_arch/note-state-ownership-and-control.html"},{"@type":"ListItem","position":2,"name":"System Overview","url":"https://yunusovt983-art.github.io/gpui_arch/note-system-overview.html"},{"@type":"ListItem","position":3,"name":"Shell Runtime and Render Protocol","url":"https://yunusovt983-art.github.io/gpui_arch/note-shell-runtime-and-render-protocol.html"},{"@type":"ListItem","position":4,"name":"Accessibility and UI Testing","url":"https://yunusovt983-art.github.io/gpui_arch/note-accessibility-and-ui-testing.html"},{"@type":"ListItem","position":5,"name":"Base Behavior and Component Presentation","url":"https://yunusovt983-art.github.io/gpui_arch/note-base-behavior-and-component-presentation.html"},{"@type":"ListItem","position":6,"name":"Crate Graph and Layering","url":"https://yunusovt983-art.github.io/gpui_arch/note-crate-graph-and-layering.html"},{"@type":"ListItem","position":7,"name":"Input and Text Architecture","url":"https://yunusovt983-art.github.io/gpui_arch/note-input-and-text-architecture.html"},{"@type":"ListItem","position":8,"name":"LSP Navigation Map","url":"https://yunusovt983-art.github.io/gpui_arch/note-lsp-navigation-map.html"},{"@type":"ListItem","position":9,"name":"Platform and WASM Target","url":"https://yunusovt983-art.github.io/gpui_arch/note-platform-and-wasm-target.html"},{"@type":"ListItem","position":10,"name":"Root and Window Overlays","url":"https://yunusovt983-art.github.io/gpui_arch/note-root-and-window-overlays.html"},{"@type":"ListItem","position":11,"name":"Backend Selection and Facade","url":"https://yunusovt983-art.github.io/gpui_arch/note-backend-selection-and-facade.html"},{"@type":"ListItem","position":12,"name":"Text Rendering Pipeline","url":"https://yunusovt983-art.github.io/gpui_arch/note-text-rendering-pipeline.html"},{"@type":"ListItem","position":13,"name":"AST Structural Map","url":"https://yunusovt983-art.github.io/gpui_arch/note-ast-structural-map.html"},{"@type":"ListItem","position":14,"name":"Overlay Positioning and Focus","url":"https://yunusovt983-art.github.io/gpui_arch/note-overlay-positioning-and-focus.html"},{"@type":"ListItem","position":15,"name":"Shell Capability Boundary","url":"https://yunusovt983-art.github.io/gpui_arch/note-shell-capability-boundary.html"},{"@type":"ListItem","position":16,"name":"Theme and Styling","url":"https://yunusovt983-art.github.io/gpui_arch/note-theme-and-styling.html"},{"@type":"ListItem","position":17,"name":"Dock Layout Architecture","url":"https://yunusovt983-art.github.io/gpui_arch/note-dock-layout-architecture.html"},{"@type":"ListItem","position":18,"name":"Scroll and Virtualization","url":"https://yunusovt983-art.github.io/gpui_arch/note-scroll-and-virtualization.html"},{"@type":"ListItem","position":19,"name":"Upstream GPUI 0.3.0","url":"https://yunusovt983-art.github.io/gpui_arch/note-upstream-gpui-0-3-0.html"},{"@type":"ListItem","position":20,"name":"Driver Automation","url":"https://yunusovt983-art.github.io/gpui_arch/note-driver-automation.html"},{"@type":"ListItem","position":21,"name":"Gallery Story and Website","url":"https://yunusovt983-art.github.io/gpui_arch/note-gallery-story-and-website.html"},{"@type":"ListItem","position":22,"name":"Motion and Lifecycle","url":"https://yunusovt983-art.github.io/gpui_arch/note-motion-and-lifecycle.html"},{"@type":"ListItem","position":23,"name":"WebView Integration","url":"https://yunusovt983-art.github.io/gpui_arch/note-webview-integration.html"},{"@type":"ListItem","position":24,"name":"Frame Telemetry and FPS","url":"https://yunusovt983-art.github.io/gpui_arch/note-frame-telemetry-and-fps.html"}]}]}</script>
+</head>
+<body class="page page--atlas">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="GPUI ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">GPUI ARCH</span><span class="brand-badge">GPUI KIT 1.0.0</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="../../index.html">Обзор</a><a href="../../layers.html">Слои</a><a href="../../navigation.html">Навигация</a><a href="../../history.html">Хронология</a><a href="../../use-cases.html">Применение</a><a href="../../atlas.html" aria-current="page">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="../../index.html">Обзор</a><a href="../../layers.html">Слои</a><a href="../../navigation.html">Навигация</a><a href="../../history.html">Хронология</a><a href="../../use-cases.html">Применение</a><a href="../../atlas.html" aria-current="page">Атлас</a><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../index.html">GPUI ARCH</a><i>›</i><a href="../../atlas.html">Атлас</a><i>›</i><span>Архитектура</span></p>
+    <h1>АРХИТЕКТУРА<br><span>24 заметки</span></h1>
+    <p class="lede">24 заметки об архитектуре GPUI Kit 1.0.0: владение состоянием, путь кадра, рендер, ввод, текст, Shell, Dock, окна и платформы.</p>
+  </div>
+</header>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <p class="kicker">КАТЕГОРИЯ · GPUI KIT 1.0.0</p>
+    <div class="atlas-grid">
+<a class="atlas-card" href="../../note-state-ownership-and-control.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>State Ownership and Control <span class="ac-arrow">→</span></h3><p>23 связей · Architecture/State Ownership and Control.md</p></a>
+<a class="atlas-card" href="../../note-system-overview.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>System Overview <span class="ac-arrow">→</span></h3><p>20 связей · Architecture/System Overview.md</p></a>
+<a class="atlas-card" href="../../note-shell-runtime-and-render-protocol.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Shell Runtime and Render Protocol <span class="ac-arrow">→</span></h3><p>17 связей · Architecture/Shell Runtime and Render Protocol.md</p></a>
+<a class="atlas-card" href="../../note-accessibility-and-ui-testing.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Accessibility and UI Testing <span class="ac-arrow">→</span></h3><p>16 связей · Architecture/Accessibility and UI Testing.md</p></a>
+<a class="atlas-card" href="../../note-base-behavior-and-component-presentation.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Base Behavior and Component Presentation <span class="ac-arrow">→</span></h3><p>16 связей · Architecture/Base Behavior and Component Presentation.md</p></a>
+<a class="atlas-card" href="../../note-crate-graph-and-layering.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Crate Graph and Layering <span class="ac-arrow">→</span></h3><p>15 связей · Architecture/Crate Graph and Layering.md</p></a>
+<a class="atlas-card" href="../../note-input-and-text-architecture.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Input and Text Architecture <span class="ac-arrow">→</span></h3><p>15 связей · Architecture/Input and Text Architecture.md</p></a>
+<a class="atlas-card" href="../../note-lsp-navigation-map.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>LSP Navigation Map <span class="ac-arrow">→</span></h3><p>12 связей · Architecture/LSP Navigation Map.md</p></a>
+<a class="atlas-card" href="../../note-platform-and-wasm-target.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Platform and WASM Target <span class="ac-arrow">→</span></h3><p>12 связей · Architecture/Platform and WASM Target.md</p></a>
+<a class="atlas-card" href="../../note-root-and-window-overlays.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Root and Window Overlays <span class="ac-arrow">→</span></h3><p>12 связей · Architecture/Root and Window Overlays.md</p></a>
+<a class="atlas-card" href="../../note-backend-selection-and-facade.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Backend Selection and Facade <span class="ac-arrow">→</span></h3><p>11 связей · Architecture/Backend Selection and Facade.md</p></a>
+<a class="atlas-card" href="../../note-text-rendering-pipeline.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Text Rendering Pipeline <span class="ac-arrow">→</span></h3><p>11 связей · Architecture/Text Rendering Pipeline.md</p></a>
+<a class="atlas-card" href="../../note-ast-structural-map.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>AST Structural Map <span class="ac-arrow">→</span></h3><p>10 связей · Architecture/AST Structural Map.md</p></a>
+<a class="atlas-card" href="../../note-overlay-positioning-and-focus.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Overlay Positioning and Focus <span class="ac-arrow">→</span></h3><p>10 связей · Architecture/Overlay Positioning and Focus.md</p></a>
+<a class="atlas-card" href="../../note-shell-capability-boundary.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Shell Capability Boundary <span class="ac-arrow">→</span></h3><p>10 связей · Architecture/Shell Capability Boundary.md</p></a>
+<a class="atlas-card" href="../../note-theme-and-styling.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Theme and Styling <span class="ac-arrow">→</span></h3><p>10 связей · Architecture/Theme and Styling.md</p></a>
+<a class="atlas-card" href="../../note-dock-layout-architecture.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Dock Layout Architecture <span class="ac-arrow">→</span></h3><p>9 связей · Architecture/Dock Layout Architecture.md</p></a>
+<a class="atlas-card" href="../../note-scroll-and-virtualization.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Scroll and Virtualization <span class="ac-arrow">→</span></h3><p>9 связей · Architecture/Scroll and Virtualization.md</p></a>
+<a class="atlas-card" href="../../note-upstream-gpui-0-3-0.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Upstream GPUI 0.3.0 <span class="ac-arrow">→</span></h3><p>9 связей · Architecture/Upstream GPUI 0.3.0.md</p></a>
+<a class="atlas-card" href="../../note-driver-automation.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Driver Automation <span class="ac-arrow">→</span></h3><p>7 связей · Architecture/Driver Automation.md</p></a>
+<a class="atlas-card" href="../../note-gallery-story-and-website.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Gallery Story and Website <span class="ac-arrow">→</span></h3><p>6 связей · Architecture/Gallery Story and Website.md</p></a>
+<a class="atlas-card" href="../../note-motion-and-lifecycle.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Motion and Lifecycle <span class="ac-arrow">→</span></h3><p>6 связей · Architecture/Motion and Lifecycle.md</p></a>
+<a class="atlas-card" href="../../note-webview-integration.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>WebView Integration <span class="ac-arrow">→</span></h3><p>6 связей · Architecture/WebView Integration.md</p></a>
+<a class="atlas-card" href="../../note-frame-telemetry-and-fps.html"><span class="ac-group" style="--gc:#087c96">Архитектура <i></i></span><h3>Frame Telemetry and FPS <span class="ac-arrow">→</span></h3><p>5 связей · Architecture/Frame Telemetry and FPS.md</p></a>
+    </div>
+    <div class="category-foot">
+      <a class="btn" href="../../atlas.html">← Весь атлас</a>
+      <a class="btn" href="../../index.html">На главную</a>
+    </div>
+    <nav class="category-nav" aria-label="Другие категории">
+      <p class="kicker">ДРУГИЕ КАТЕГОРИИ</p>
+      <div class="category-nav-links"><a href="../../categories/architecture/">Архитектура <small>24</small></a><a href="../../categories/deep-dives/">Deep Dives <small>7</small></a><a href="../../categories/concepts/">Концепции <small>8</small></a><a href="../../categories/crates/">Крейты <small>9</small></a><a href="../../categories/indexes/">Индексы <small>9</small></a><a href="../../categories/research/">Исследования <small>5</small></a><a href="../../categories/entry/">Вход <small>2</small></a><a href="../../categories/service/">Служебные <small>2</small></a></div>
+    </nav>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">GPUI ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/gpui_arch</a> · <a href="../../index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">GPUI Kit 1.0.0 · upstream GPUI 0.3.0 · 66 заметок · 44 Mermaid-диаграммы · 181 проверенная цитата · 0 ошибок валидации. Снимок 2026-12-19. Не бенчмарк: тесты и сборка не запускались.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js?v=ec1846c34c" defer></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -6,15 +6,29 @@
 <title>Применение — трейдинг, биржевой стакан и 3D — Архитектура GPUI</title>
 <meta name="description" content="Почему GPU-UI GPUI и GPUI Kit подходят для трейдинговых терминалов, виртуального стакана и 3D-визуализации. Со скриншотом трейдингового workspace.">
 <meta name="theme-color" content="#f4f1e8">
+<meta property="og:site_name" content="GPUI ARCH">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Применение — трейдинг, биржевой стакан и 3D — Архитектура GPUI">
 <meta property="og:description" content="Почему GPU-UI GPUI и GPUI Kit подходят для трейдинговых терминалов, виртуального стакана и 3D-визуализации. Со скриншотом трейдингового workspace.">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://yunusovt983-art.github.io/gpui_arch/use-cases.html">
 <meta property="og:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta property="og:image:secure_url" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GPUI ARCH — архитектурная вики GPUI Kit 1.0.0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Применение — трейдинг, биржевой стакан и 3D — Архитектура GPUI">
+<meta name="twitter:description" content="Почему GPU-UI GPUI и GPUI Kit подходят для трейдинговых терминалов, виртуального стакана и 3D-визуализации. Со скриншотом трейдингового workspace.">
+<meta name="twitter:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<meta name="twitter:image:alt" content="GPUI ARCH — архитектурная вики GPUI Kit 1.0.0">
 <link rel="canonical" href="https://yunusovt983-art.github.io/gpui_arch/use-cases.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="favicon.svg?v=4b08d9d3a4" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=f34fe9c489">
-
+<link rel="stylesheet" href="assets/site.css?v=209ee93aa8">
+<script src="assets/usecases.js?v=8a9d5e7c96" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunusovt983-art.github.io/gpui_arch/#website","url":"https://yunusovt983-art.github.io/gpui_arch/","name":"GPUI — Архитектура GPUI Kit 1.0.0","alternateName":"GPUI ARCH","description":"GPU-ускоряемый UI на Rust: архитектура GPUI 0.3.0 и GPUI Kit 1.0.0 — 66 заметок, AST, LSP, слои, состояние, рендер, Shell и хронология.","inLanguage":"ru-RU","sameAs":["https://github.com/yunusovt983-art/gpui_arch"],"publisher":{"@type":"Organization","name":"GPUI ARCH","url":"https://yunusovt983-art.github.io/gpui_arch/","sameAs":["https://github.com/yunusovt983-art/gpui_arch"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yunusovt983-art.github.io/gpui_arch/atlas.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html#webpage","url":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html","name":"Применение — трейдинг, биржевой стакан и 3D — Архитектура GPUI","description":"Почему GPU-UI GPUI и GPUI Kit подходят для трейдинговых терминалов, виртуального стакана и 3D-визуализации. Со скриншотом трейдингового workspace.","isPartOf":{"@id":"https://yunusovt983-art.github.io/gpui_arch/#website"},"inLanguage":"ru-RU","dateModified":"2026-12-19","isAccessibleForFree":true,"about":{"@type":"Thing","name":"GPUI Kit 1.0.0 / GPUI 0.3.0"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://yunusovt983-art.github.io/gpui_arch/og.jpg","url":"https://yunusovt983-art.github.io/gpui_arch/og.jpg","width":1200,"height":630,"caption":"GPUI ARCH — архитектурная вики GPUI Kit 1.0.0"},"breadcrumb":{"@id":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html#breadcrumb","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://yunusovt983-art.github.io/gpui_arch/"},{"@type":"ListItem","position":2,"name":"Применение","item":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html"}]},{"@type":"ItemList","@id":"https://yunusovt983-art.github.io/gpui_arch/#site-nav","name":"Основная навигация","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"name":"Обзор","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/#nav-index","name":"Обзор","url":"https://yunusovt983-art.github.io/gpui_arch/"}},{"@type":"ListItem","position":2,"name":"Слои","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/layers.html#nav-layers","name":"Слои","url":"https://yunusovt983-art.github.io/gpui_arch/layers.html"}},{"@type":"ListItem","position":3,"name":"Навигация","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/navigation.html#nav-navigation","name":"Навигация","url":"https://yunusovt983-art.github.io/gpui_arch/navigation.html"}},{"@type":"ListItem","position":4,"name":"Хронология","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/history.html#nav-history","name":"Хронология","url":"https://yunusovt983-art.github.io/gpui_arch/history.html"}},{"@type":"ListItem","position":5,"name":"Применение","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html#nav-usecases","name":"Применение","url":"https://yunusovt983-art.github.io/gpui_arch/use-cases.html"}},{"@type":"ListItem","position":6,"name":"Атлас","item":{"@type":"SiteNavigationElement","@id":"https://yunusovt983-art.github.io/gpui_arch/atlas.html#nav-atlas","name":"Атлас","url":"https://yunusovt983-art.github.io/gpui_arch/atlas.html"}}]}]}</script>
 </head>
 <body class="page page--usecases">
 <a class="skip" href="#main">К содержанию</a>

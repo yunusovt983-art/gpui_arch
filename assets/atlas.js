@@ -10,7 +10,8 @@
   const labels = Object.fromEntries(Object.entries(N).map(([id, n]) => [n.group, n.groupLabel]));
   const color = Object.fromEntries(Object.entries(N).map(([id, n]) => [n.group, n.color]));
   const ents = Object.entries(N).map(([id, n]) => ({id, ...n}));
-  let active = 'all', q = '';
+  let active = 'all', q = new URLSearchParams(location.search).get('q') || '';
+  if (q && search) search.value = q;
   ents.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || b.degree - a.degree || a.title.localeCompare(b.title, 'ru'));
   const counts = {};
   for (const e of ents) counts[e.group] = (counts[e.group] || 0) + 1;
@@ -18,7 +19,7 @@
   filters.innerHTML = `<button type="button" class="filter-btn is-on" data-g="all">Все · ${ents.length}</button>` +
     order.filter(g => counts[g]).map(g => `<button type="button" class="filter-btn" data-g="${g}">${labels[g]} · ${counts[g]}</button>`).join('');
 
-  const card = e => `<a class="atlas-card" id="card-${e.id}" data-group="${e.group}" href="note.html?id=${encodeURIComponent(e.id)}">
+  const card = e => `<a class="atlas-card" id="card-${e.id}" data-group="${e.group}" href="note-${encodeURIComponent(e.id)}.html">
     <span class="ac-group" style="--gc:${e.color}">${e.groupLabel} <i></i></span>
     <h3>${esc(e.title)} <span class="ac-arrow">→</span></h3>
     <p>${e.degree ? e.degree + ' связей · ' : ''}${esc(e.rel)}</p></a>`;
