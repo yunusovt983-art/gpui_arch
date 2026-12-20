@@ -44,10 +44,10 @@
     const cxpx = W * 0.50;
     const cypx = H * 0.50;
     const s = Math.min(W, H) * (wide ? 0.44 : 0.39) / (1 + z2 * 0.26);
-    return {x: cxpx + x1 * s, y: cypx + y1 * s, z: z2, s};
+    return {x: cxpx + x1 * s * (wide ? 1.22 : 1), y: cypx + y1 * s, z: z2, s};
   }
 
-  function colors(g) { return (byKey[g] || {color: '#64d9ee'}).color; }
+  function colors(g) { return (byKey[g] || {color: '#087c96'}).color; }
 
   function draw() {
     if (!W || !H) return;
@@ -57,23 +57,24 @@
     for (const l of links) {
       if (hidden.has(l.a.g) || hidden.has(l.b.g)) continue;
       const a = screen[l.a.i], b = screen[l.b.i];
-      const alpha = 0.035 + Math.max(0, 1 - (a.z + b.z + 2) / 4) * 0.11;
-      ctx.strokeStyle = `rgba(90,190,213,${alpha.toFixed(3)})`;
-      ctx.lineWidth = 0.8;
+      const alpha = 0.075 + Math.max(0, 1 - (a.z + b.z + 2) / 4) * 0.19;
+      ctx.strokeStyle = `rgba(10,100,121,${alpha.toFixed(3)})`;
+      ctx.lineWidth = 0.9;
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
     for (const s of [...screen].sort((a, b) => a.z - b.z)) {
       const n = s.n;
       if (hidden.has(n.g)) continue;
       const isHover = hover === n.i;
-      const r = Math.max(1.6, (2.0 + Math.sqrt(n.d || 0) * 1.06) * (0.82 + (1 - s.z) * 0.11));
+      const r = Math.max(1.8, (2.2 + Math.sqrt(n.d || 0) * 1.12) * (0.82 + (1 - s.z) * 0.11));
       ctx.beginPath(); ctx.arc(s.x, s.y, isHover ? r + 2.4 : r, 0, Math.PI * 2);
       ctx.fillStyle = colors(n.g);
-      ctx.globalAlpha = isHover ? 1 : 0.80;
+      ctx.globalAlpha = isHover ? 1 : 0.92;
+      ctx.shadowColor = colors(n.g); ctx.shadowBlur = isHover ? 22 : 7;
       ctx.fill();
-      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
       if (isHover) {
-        ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = '#123746'; ctx.stroke();
       }
     }
     // A sparse label layer: top hubs always, hovered note in full.
@@ -89,12 +90,14 @@
       const y = Math.max(20, Math.min(H - 18, s.y - 10));
       const w = ctx.measureText(label).width;
       if (on) {
-        ctx.fillStyle = 'rgba(2,12,18,.88)';
+        ctx.fillStyle = 'rgba(255,253,247,.96)';
         ctx.fillRect(x - 6, y - 11, w + 16, 22);
-        ctx.strokeStyle = 'rgba(100,217,238,.45)';
+        ctx.strokeStyle = 'rgba(8,112,135,.48)';
         ctx.strokeRect(x - 6, y - 11, w + 16, 22);
       }
-      ctx.fillStyle = on ? '#e1f1f6' : 'rgba(150,190,205,.72)';
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(251,250,244,.92)';
+      ctx.strokeText(label, x, y);
+      ctx.fillStyle = on ? '#0e2c37' : 'rgba(18,61,77,.82)';
       ctx.fillText(label, x, y);
     }
   }

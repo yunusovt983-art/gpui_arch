@@ -47,19 +47,19 @@
       grid.push(row);
     }
     // surface grid: faint horizontal / stronger columns
-    ctx.lineWidth = .65;
+    ctx.lineWidth = .82;
     for (let j = 0; j < NY; j++) {
       for (let i = 0; i < NX - 1; i++) {
         const a = grid[j][i], b = grid[j][i + 1];
         const t = Math.max(0, Math.min(1, (a.h + b.h) * .5 + .32));
-        ctx.strokeStyle = `hsla(${188 - t * 145}, 72%, 60%, ${0.15 + Math.max(0, .28 - (a.z + 1) * .05)})`;
+        ctx.strokeStyle = `hsla(${188 - t * 145}, 72%, 38%, ${0.28 + Math.max(0, .35 - (a.z + 1) * .08)})`;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
     }
     for (let i = 0; i < NX; i += 2) {
       ctx.beginPath();
       for (let j = 0; j < NY; j++) { const p = grid[j][i]; j ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }
-      ctx.strokeStyle = 'rgba(140,225,238,.18)'; ctx.stroke();
+      ctx.strokeStyle = 'rgba(15,90,110,.25)'; ctx.stroke();
     }
     // isolated highlights along the tallest crest
     let top = -9, tip = null;
@@ -69,7 +69,7 @@
     }
     if (tip) {
       ctx.beginPath(); ctx.arc(tip.x, tip.y, 2.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#ff9a5c'; ctx.shadowColor = '#ff9a5c'; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#bf5b25'; ctx.shadowColor = '#bf5b25'; ctx.shadowBlur = 9; ctx.fill(); ctx.shadowBlur = 0;
     }
   }
 

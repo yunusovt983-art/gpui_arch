@@ -20,14 +20,14 @@ SITE = "https://yunusovt983-art.github.io/gpui_arch/"
 REPO = "https://github.com/yunusovt983-art/gpui_arch"
 
 GROUPS = {
-    "entry": {"label": "Вход", "color": "#e6f4fb"},
-    "architecture": {"label": "Архитектура", "color": "#64d9ee"},
-    "deep": {"label": "Deep Dives", "color": "#ff9a5c"},
-    "concept": {"label": "Концепции", "color": "#b7a1ff"},
-    "crates": {"label": "Крейты", "color": "#7fe7ae"},
-    "index": {"label": "Индексы", "color": "#f1d875"},
-    "research": {"label": "Исследования", "color": "#ff7f93"},
-    "service": {"label": "Служебные", "color": "#8c9eaa"},
+    "entry": {"label": "Вход", "color": "#1b596c"},
+    "architecture": {"label": "Архитектура", "color": "#087c96"},
+    "deep": {"label": "Deep Dives", "color": "#c75e29"},
+    "concept": {"label": "Концепции", "color": "#6250b5"},
+    "crates": {"label": "Крейты", "color": "#23815c"},
+    "index": {"label": "Индексы", "color": "#95750c"},
+    "research": {"label": "Исследования", "color": "#b53d52"},
+    "service": {"label": "Служебные", "color": "#778a91"},
 }
 
 PAGE_META = {
@@ -303,7 +303,7 @@ def page_head(title, desc, path="", extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta name="theme-color" content="#031017">
+<meta name="theme-color" content="#f4f1e8">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
