@@ -12,6 +12,7 @@
 - `layers.html` — GPUI engine → Base → Component → Shell → фасад, state ownership, путь кадра;
 - `navigation.html` — Symbol Index → AST → LSP, feature isolation, границы доказательств;
 - `history.html` — 9–19 декабря 2026, governance и проверка утверждений OpenNET;
+- `use-cases.html` — трейдинговый терминал, биржевой стакан, 3D-визуализация и скриншот-референс;
 - `atlas.html` — 66 заметок с поиском и фильтром; `note.html` — читалка заметки.
 
 Данные (`assets/graph-data.js`, `assets/notes-data.js`) генерируются `build_site.py`

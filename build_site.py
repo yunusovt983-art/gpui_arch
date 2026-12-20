@@ -55,6 +55,11 @@ PAGE_META = {
         "title": "Атлас заметок — Архитектура GPUI",
         "desc": "66 заметок об архитектуре GPUI Kit: полный поиск по атласу, категории и чтение исходных заметок.",
     },
+    "use-cases.html": {
+        "template": "page_usecases.html", "nav": "usecases",
+        "title": "Применение — трейдинг, биржевой стакан и 3D — Архитектура GPUI",
+        "desc": "Почему GPU-UI GPUI и GPUI Kit подходят для трейдинговых терминалов, виртуального стакана и 3D-визуализации. Со скриншотом трейдингового workspace.",
+    },
     "note.html": {
         "template": "page_note.html", "nav": "atlas",
         "title": "Заметка — Архитектура GPUI",
@@ -257,7 +262,7 @@ def write_data(notes, graph_ids, edges, deg):
 def header(active):
     links = [("index.html", "index", "Обзор"), ("layers.html", "layers", "Слои"),
              ("navigation.html", "navigation", "Навигация"), ("history.html", "history", "Хронология"),
-             ("atlas.html", "atlas", "Атлас")]
+             ("use-cases.html", "usecases", "Применение"), ("atlas.html", "atlas", "Атлас")]
     def items():
         return "".join(
             f'<a href="{fn}"' + (' aria-current="page"' if key == active else '') + f'>{label}</a>'
@@ -314,6 +319,8 @@ def build():
             extra = '<script src="assets/graph-data.js" defer></script><script src="assets/graph.js" defer></script>'
         elif filename == "atlas.html":
             extra = '<script src="assets/notes-data.js" defer></script><script src="assets/atlas.js" defer></script>'
+        elif filename == "use-cases.html":
+            extra = '<script src="assets/usecases.js" defer></script>'
         elif filename == "note.html":
             extra = '<script src="assets/notes-data.js" defer></script><script src="assets/note.js" defer></script>'
         path = "" if filename == "index.html" else filename

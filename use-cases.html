@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Применение — трейдинг, биржевой стакан и 3D — Архитектура GPUI</title>
+<meta name="description" content="Почему GPU-UI GPUI и GPUI Kit подходят для трейдинговых терминалов, виртуального стакана и 3D-визуализации. Со скриншотом трейдингового workspace.">
+<meta name="theme-color" content="#031017">
+<meta property="og:title" content="Применение — трейдинг, биржевой стакан и 3D — Архитектура GPUI">
+<meta property="og:description" content="Почему GPU-UI GPUI и GPUI Kit подходят для трейдинговых терминалов, виртуального стакана и 3D-визуализации. Со скриншотом трейдингового workspace.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yunusovt983-art.github.io/gpui_arch/use-cases.html">
+<meta property="og:image" content="https://yunusovt983-art.github.io/gpui_arch/og.jpg">
+<link rel="canonical" href="https://yunusovt983-art.github.io/gpui_arch/use-cases.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body class="page page--usecases">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="GPUI ARCH, на главную"><span class="brand-mark" aria-hidden="true">◈</span><span class="brand-name">GPUI ARCH</span><span class="brand-badge">GPUI KIT 1.0.0</span></a>
+    <nav class="topnav" aria-label="Основная навигация"><a href="index.html">Обзор</a><a href="layers.html">Слои</a><a href="navigation.html">Навигация</a><a href="history.html">Хронология</a><a href="use-cases.html" aria-current="page">Применение</a><a href="atlas.html">Атлас</a><a class="topbar-repo" href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <details class="topbar-mobile"><summary>Меню</summary><div class="topbar-mobile-links"><a href="index.html">Обзор</a><a href="layers.html">Слои</a><a href="navigation.html">Навигация</a><a href="history.html">Хронология</a><a href="use-cases.html" aria-current="page">Применение</a><a href="atlas.html">Атлас</a><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">GitHub ↗</a></div></details>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">GPUI ARCH</a><i>›</i><span>Применение</span></p>
+    <h1>ТРЕЙДИНГ<br><span>И 3D</span></h1>
+    <p class="lede">GPU-рендер, retained-состояние и виртуальные списки делают GPUI кандидатом для плотных финансовых интерфейсов — от стакана до трёхмерной поверхности. Это не только редактор.</p>
+  </div>
+</header>
+
+<div class="doc">
+  <div class="wrap">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Содержание страницы">
+        <h2>На этой странице</h2>
+        <a href="#trading">01 · Трейдинговый workspace</a>
+        <a href="#orderbook">02 · Биржевой стакан</a>
+        <a href="#3d">03 · 3D-визуализация</a>
+        <a href="#pieces">04 · Какие детали Kit</a>
+        <a href="#limits">05 · Границы</a>
+      </nav>
+
+      <div class="doc-main">
+        <section id="trading">
+          <h2><small>01 — TREYДИНГ</small>Плотный интерфейс — норма, а не исключение</h2>
+          <figure class="shot">
+            <img src="assets/trading-workspace.webp" width="2574" height="1628" loading="eager" alt="Тёмный трейдинговый терминал: watchlist слева, свечной график NVIDIA в центре, котировки и стакан справа, таблица заявок и круговая статистика внизу.">
+            <figcaption><b>Референс торгового интерфейса.</b> Watchlist, свечной график, котировки и Time &amp; Sales, таблица заявок, «Transaction Statistics». Иллюстрация класса задач, для которых GPUI и GPUI Kit проектировались; не заявление, что этот конкретный экран собран на GPUI, и не измерение производительности.</figcaption>
+          </figure>
+          <p>На одном экране одновременно живут: список инструментов с цветными котировками, свечной график с наложениями и объёмами, стакан с bid/ask, лента сделок, таблица заявок, вкладки <em>Today’s Orders / Past Order / Holdings</em>, счётчики и донат статистики. Данные меняются часто, а пользователь постоянно нажимает, скроллит и ждёт визуального ответа.</p>
+          <p>GPUI для этого подходит по своей конструкции: <strong>DOM нет</strong> — дерево элементов строится из состояния и рисуется GPU; <code>Entity&lt;T&gt;</code> держит состояние окна; <code>cx.notify()</code> просит следующий кадр; layout и ввод остаются в Rust. <strong>GPUI Kit</strong> пришёл именно из такого окружения: он вырос из компонентного слоя Longbridge Pro.</p>
+          <div class="grid grid--3">
+            <div class="card"><span class="tag">ПОТОК</span><h3>Много обновлений</h3><p>Состояние — в <code>Entity</code>, изменение — через <code>cx.notify()</code>. Компоненты-значения <code>RenderOnce</code> живут один кадр и не тащат Virtual DOM.</p></div>
+            <div class="card"><span class="tag">ТЕКСТ</span><h3>Числа и таблицы</h3><p>Text layer, selection, IME, редактор и виртуализированные списки уже есть в Base; таблица — <code>TableState</code> + <code>TableDelegate</code>.</p></div>
+            <div class="card"><span class="tag">ОБОЛОЧКА</span><h3>Dock и темы</h3><p>Панели и вкладки — <code>DockArea</code>; тема двухслойна, состояния (<code>hover / selected / disabled</code>) раздаются через style state.</p></div>
+          </div>
+          <p class="sub">Числа-ориентиры по снимку: <code>InputBaseState</code> — 454 метода; <code>TableState</code> — 111; <code>DiffState</code> — 97; <code>CarouselState</code> — 81; <code>DockArea</code> — 76; <code>TextViewState</code> — 72. Сами по себе они не являются бенчмарком интерфейса.</p>
+        </section>
+
+        <section id="orderbook">
+          <h2><small>02 — БИРЖЕВОЙ СТАКАН</small>Как собрать order book в GPUI</h2>
+          <p><strong>Стакан — это таблица с высокой частотой обновления.</strong> Его можно собрать как виртуализированный список или как собственный <code>Element</code>: рисовать только видимые уровни, держать <code>BookState</code> в <code>Entity</code>, а изменение объёма/цены превращать в <code>cx.notify()</code>.</p>
+          <ol>
+            <li><b>State.</b> <code>bids: Vec&lt;Level&gt;</code>, <code>asks: Vec&lt;Level&gt;</code>, last trade, spread — одно состояние в <code>Entity&lt;BookState&gt;</code>. Контролы не мутируют его напрямую.</li>
+            <li><b>Rows.</b> Каждая сторона — виртуальный список. Видимые строки выдают <code>IntoElement</code>, невидимые не создают элементов; <code>VirtualList</code> получает их в <code>ScopePhase::Layout</code>.</li>
+            <li><b>Stable identity.</b> Ключ строки по цене (или position внутри bucket) — чтобы hover/selection не «переезжали» при вставке уровня. <code>ElementId</code> — часть keyed state.</li>
+            <li><b>Viewport.</b> <code>ScrollHandle</code> + <code>ScrollableMask</code> удерживают читаемость при обновлении; видимые границы — часть контракта scroll.</li>
+            <li><b>Interaction.</b> Click/hover на строке — обычные element handlers; <code>Action</code> + <code>keybinding</code> дают клавиатурные команды, без глобальных горячих клавиш.</li>
+            <li><b>Paint.</b> Глубина и цвет — из <code>state_style</code>: <code>instance → value states → disabled</code>. Анимации — из motion/presence, не из ручного таймера.</li>
+          </ol>
+<pre><code>// набросок структуры, не публичный API-рецепт
+#[derive(Clone)]
+struct Level { price: f64, size: f64, side: Side }
+
+struct BookState { bids: Vec&lt;Level&gt;, asks: Vec&lt;Level&gt; }
+
+impl Render for BookState {
+    fn render(&amp;mut self, _window: &amp;mut Window, _cx: &amp;mut Context&lt;Self&gt;)
+        -&gt; impl IntoElement {
+        // virtual_list::visible(...) -&gt; строки стакана
+        div().child(/* ... */)
+    }
+}</code></pre>
+          <p>В снимке <code>VirtualList</code>, <code>ScrollableMask</code>, <code>TableState</code>/<code>TableDelegate</code> уже покрыты тестами и используются собственными таблицами и списками Kit. <code>TableDelegate</code> имеет <strong>30</strong> реализаций по LSP — это не единичный helper, а рабочий интерфейс делегирования.</p>
+          <div class="callout callout--cyan"><strong>Почему не DOM.</strong> В браузере тысячи строк и высокий теми обновлений стакана упираются в layout/reflow. Здесь дерево элементов — только описание кадра; layout и paint делает Rust/GPU. Это не гарантия «бесконечной частоты» — нагрузку нужно проверять на конкретном железе.</div>
+        </section>
+
+        <section id="3d">
+          <h2><small>03 — 3D</small>Three-dimensional data по соседству с UI</h2>
+          <p><strong>GPUI — GPU-ускоряемый 2D UI-фреймворк, а не полноценный 3D-движок.</strong> Но его сцена и платформенный рендер (Metal, DirectX 11, wgpu, WebAssembly) открыты для GPU-работы; кастомный <code>Element</code> получает фазы <code>prepaint</code> и <code>paint</code> и может рисовать собственную геометрию. Официальные примеры включают custom shaders, а GPU-бэкенд позволяет подключить wgpu/собственный renderer для 3D.</p>
+          <div class="surface-card">
+            <canvas id="surface3d" aria-label="Демонстрационная 3D-поверхность: вращающаяся сетка высот, отрисованная на Canvas. Иллюстрирует класс 3D-визуализаций, которые можно встроить в интерфейс."></canvas>
+            <div class="surface-meta"><span>ДЕМО · ПОВЕРХНОСТЬ ВОЛАТИЛЬНОСТИ</span><span>Canvas-иллюстрация, не данные рынка и не рендер GPUI</span></div>
+          </div>
+          <p>Это демонстрационная сетка (не рыночные данные), нарисованная здесь обычным Canvas. В GPUI ту же роль играет <code>Element</code>/GPU-слой: на одной сцене могут жить <strong>3D-поверхность волатильности</strong>, облако точек, технический индикатор, прозрачные слои и обычные таблицы с текстом. UI остаётся в GPUI, геометрия — в собственной GPU-подсистеме.</p>
+          <div class="grid grid--2">
+            <div class="card"><span class="tag">КОГДА БРАТЬ</span><p>3D-график, поверхность, point-cloud, превью 3D-модели, большие кастомные canvas-сцены внутри финансового или инженерного рабочего места.</p></div>
+            <div class="card card--orange"><span class="tag">КОГДА НЕ БРАТЬ</span><p>Для физики, сцен-графа, анимации персонажей и PBR-материалов нужен 3D-движок. GPUI хорош как UI-оболочка и интеграционная сцена, а не как замена Unreal/Blender-движку.</p></div>
+          </div>
+          <p class="sub">Официальные примеры: <a href="https://github.com/zed-industries/gpui/tree/main/crates/gpui/examples" target="_blank" rel="noopener">gpui/examples</a> — включая custom shaders; <a href="https://gpui.rs/docs/" target="_blank" rel="noopener">gpui.rs/docs</a>. В нашем снимке сам <code>gpui</code> — внешняя Cargo-зависимость, его исходники не входили в AST-счёт: слой 3D оценивается по документации, не по внутренним замерам.</p>
+        </section>
+
+        <section id="pieces">
+          <h2><small>04 — ДЕТАЛИ KIT</small>Какие кирпичи уже в коробке</h2>
+          <div class="grid grid--3">
+            <div class="card"><span class="tag">DATA UI</span><h3>TableState · TableDelegate</h3><p>Таблица: колонки, строки, выделение, скролл, кастомные ячейки. 111 методов у <code>TableState</code>.</p></div>
+            <div class="card"><span class="tag">VIRTUAL</span><h3>VirtualList · Scroll</h3><p>Виртуализация видимого окна, handle и mask. Подходит для стакана и лент сделок.</p></div>
+            <div class="card"><span class="tag">DOCK</span><h3>DockArea · TabBar</h3><p>Панели, вкладки, split/resize и нормализация дерева. 76 методов у <code>DockArea</code>.</p></div>
+            <div class="card"><span class="tag">CHARTS</span><h3>Chart family</h3><p>В Component есть <code>BarChart</code>, <code>AreaChart</code>, <code>LineChart</code>, <code>RadarChart</code>; свечной график/стакан — повод для собственного <code>Element</code> и рендера.</p></div>
+            <div class="card"><span class="tag">THEME</span><h3>Theme · state styles</h3><p>Токены, dark/light, state variants (hover/selected/disabled) и motion/presence.</p></div>
+            <div class="card"><span class="tag">TEXT</span><h3>Input · Editor · Text</h3><p>Формы заявок, поля поиска, редактор и выделение текста; Base ведёт поведение и IME.</p></div>
+          </div>
+          <p>Для стакана и торгового терминала особенно важны <a href="layers.html#state">владелец состояния</a>, <a href="layers.html#frame">путь кадра</a> и <a href="navigation.html#lsp">LSP-навигация</a> — последняя помогает найти реализации, например <strong>30 реализаций <code>TableDelegate</code></strong> или <strong>112 реализаций <code>ComponentMaterializer</code></strong>, вместо ручного поиска по 538 тысячам строк.</p>
+        </section>
+
+        <section id="limits">
+          <h2><small>05 — ГРАНИЦЫ</small>Что ещё нужно проверить перед биржей</h2>
+          <ul class="checklist">
+            <li><strong>Latency и кадры.</strong> Ни GPUI, ни этот сайт не дают измеренного FPS/латентности. Нужны профили на целевом железе и реальном потоке котировок.</li>
+            <li><strong>Order book correctness.</strong> Sequence numbers, gap detection, snapshot+delta, сортировка уровней и атомарность обновлений — доменные задачи, не UI.</li>
+            <li><strong>3D — интеграция, не «галочка».</strong> GPU-ресурсы, swap-chain, AA, текст в 3D и совместимость с WebGL2/WebGPU на web требуют отдельного проекта.</li>
+            <li><strong>Безопасность.</strong> Ввод Ордеров — критический путь: валидация, подтверждение, блокировка ввода и доступность обязательны.</li>
+            <li><strong>Тесты.</strong> В снимке 5 266 test-функций, но мы их не запускали. Производительность и корректность ордеров утверждать нельзя.</li>
+          </ul>
+          <div class="quote">GPUI даёт GPU-архитектуру и богатый прикладной слой. Трейдинг и 3D — правдоподобные сценарии для этой архитектуры, а не доказанная витрина без стендов и тестов.</div>
+          <p class="sub">Вернуться к <a href="layers.html">слоям</a> · <a href="navigation.html">навигации</a> · <a href="atlas.html">атласу</a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner"><div class="footer-brand">GPUI ARCH · EVIDENCE-FIRST</div><div class="footer-copy"><a href="https://github.com/yunusovt983-art/gpui_arch" target="_blank" rel="noopener">github.com/yunusovt983-art/gpui_arch</a> · <a href="index.html#top">наверх ↑</a></div></div>
+    <p class="footer-fine">GPUI Kit 1.0.0 · upstream GPUI 0.3.0 · 66 заметок · 44 Mermaid-диаграммы · 181 проверенная цитата · 0 ошибок валидации. Снимок 2026-12-19. Не бенчмарк: тесты и сборка не запускались.</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+<script src="assets/usecases.js" defer></script>
+</body>
+</html>
