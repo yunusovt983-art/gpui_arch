@@ -454,3 +454,15 @@ h2.sec-title b { color: var(--cyan); font-weight: 260; }
   .graph-head .sec-title { font-size: clamp(34px, 10vw, 60px); }
   .graph-frame { height: 390px; }
 }
+
+/* hero screenshot teaser */
+.hero-shot { margin: 0; border: 1px solid var(--line-strong); background: #02090f; overflow: hidden; }
+.hero-shot > a { display: block; }
+.hero-shot img { display: block; width: 100%; height: auto; transition: filter .2s, transform .35s; }
+.hero-shot:hover img { filter: brightness(1.08) saturate(1.08); transform: scale(1.008); }
+.hero-shot figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-top: 1px solid var(--line); font: 9px/1.4 var(--mono); letter-spacing: .08em; }
+.hero-shot figcaption span { color: var(--orange); }
+.hero-shot figcaption a { color: var(--cyan); letter-spacing: .01em; }
+@media (max-width: 900px) {
+  .hero-shot { max-width: 440px; }
+}
